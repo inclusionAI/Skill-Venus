@@ -57,24 +57,36 @@ cd Skill-Venus
 
 ### 1. Evaluate retrieval
 
-Follow the [retrieval guide](evaluation/search/README.md#skillbench-venus-s) to extract SkillBench-Venus-S and download the model and 50k corpus. Then run the search and scorer below.
+Follow the [retrieval guide](evaluation/search/README.md) to install dependencies, extract SkillBench-Venus-S and download the model and 50k corpus. Then run the search and scorer below.
 
 ```bash
 python evaluation/search/evaluate.py retrieve \
-  --model downloads/skill-venus-0.6b --corpus downloads/corpus/corpus-50k/skills.jsonl \
-  --index-dir runs/venus-50k-index --output runs/venus-rankings.jsonl
+  --model downloads/skill-venus-0.6b \
+  --corpus downloads/corpus/corpus-50k/skills.jsonl \
+  --index-dir runs/venus-50k-index \
+  --output runs/venus-rankings.jsonl
+
 python evaluation/search/evaluate.py score \
-  --rankings runs/venus-rankings.jsonl --output runs/venus-metrics.json
+  --rankings runs/venus-rankings.jsonl \
+  --output runs/venus-metrics.json
 ```
+
+For SkillRet, follow the [download, conversion, and evaluation steps](evaluation/search/README.md#skillret).
 
 ### 2. Evaluate an agent
 
-Set up Harbor, extract the benchmark, and set `model` and `model_url` as described in the guide. This command runs one task with reference skills. The guide also covers `none`, `meta`, and SkillEval v1. [End-to-end guide](evaluation/end_to_end/README.md)
+Set up Harbor, extract the benchmark, and set `model` and `model_url` as described in the guide. This command runs one task with reference skills. The guide also covers `none` and `meta`. [End-to-end guide](evaluation/end_to_end/README.md)
 
 ```bash
-python evaluation/end_to_end/run.py --setting gold --task-id 01fce2e98fba4d0c_q1 \
-  --model "$model" --model-url "$model_url" --output runs/venus-gold
+python evaluation/end_to_end/run.py \
+  --setting gold \
+  --task-id 01fce2e98fba4d0c_q1 \
+  --model "$model" \
+  --model-url "$model_url" \
+  --output runs/venus-gold
 ```
+
+For SkillEval v1, follow the [download and evaluation steps](evaluation/end_to_end/README.md#run-skilleval-v1).
 
 ### 3. Train a retriever
 
@@ -82,16 +94,19 @@ Download both training datasets and the base model before launching training. Th
 
 ```bash
 torchrun --standalone --nproc-per-node=8 training/train.py \
-  --size 0.6b --base-model downloads/base-0.6b --training-data downloads/training \
+  --size 0.6b \
+  --base-model downloads/base-0.6b \
+  --training-data downloads/training \
   --skillret-queries downloads/skillret/data/queries/train.jsonl \
-  --skillret-skills downloads/skillret/data/skills/train.jsonl --output runs/train-0.6b
+  --skillret-skills downloads/skillret/data/skills/train.jsonl \
+  --output runs/train-0.6b
 ```
 
 ## Meta Skill
 
 We also provide a standalone Meta Skill for searching public skill catalogs. It supports ClawHub, skills.sh, and Skill Grep. Install the included `skill-search` CLI to find and download skills. [Meta Skill guide](skills/skill-search/README.md)
 
-(End-to-end evaluation uses a separate Meta Skill that searches the Skill-Venus Corpus. See [Evaluate an agent](#2-evaluate-an-agent) above and the [end-to-end guide](evaluation/end_to_end/README.md#run-meta-with-bm25).)
+(End-to-end evaluation uses a separate Meta Skill that searches the Skill-Venus Corpus. See [Evaluate an agent](#2-evaluate-an-agent) above and the [end-to-end guide](evaluation/end_to_end/README.md#run-meta).)
 
 ## Repository Layout
 

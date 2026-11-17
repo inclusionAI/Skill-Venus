@@ -16,7 +16,7 @@ Skill-Venus 根据智能体在执行任务时发出的搜索请求，查找能�
 
 | 评测集 | 评测内容 | 使用指南 |
 | --- | --- | --- |
-| SkillBench-Venus-S | 用智能体运行记录中的 1,000 条搜索请求评估技能检索效果 | [检索评测](evaluation/search/README.md#skillbench-venus-s) |
+| SkillBench-Venus-S | 用智能体运行记录中的 1,000 条搜索请求评估技能检索效果 | [检索评测](evaluation/search/README.md) |
 | SkillBench-Venus-E | 用 250 个可执行任务，评估智能体在 `none`、`gold`、`meta` 三种设置下的任务完成情况 | [端到端评测](evaluation/end_to_end/README.md#run-skillbench-venus-e) |
 
 ## 主要结果
@@ -57,24 +57,36 @@ cd Skill-Venus
 
 ### 1. 评估检索器
 
-按指南解压 SkillBench-Venus-S，下载模型和 50k 技能库，再运行下面的检索和评分命令。 [检索指南](evaluation/search/README.md#skillbench-venus-s)
+按指南安装依赖、解压 SkillBench-Venus-S，下载模型和 50k 技能库，再运行下面的检索和评分命令。 [检索指南](evaluation/search/README.md)
 
 ```bash
 python evaluation/search/evaluate.py retrieve \
-  --model downloads/skill-venus-0.6b --corpus downloads/corpus/corpus-50k/skills.jsonl \
-  --index-dir runs/venus-50k-index --output runs/venus-rankings.jsonl
+  --model downloads/skill-venus-0.6b \
+  --corpus downloads/corpus/corpus-50k/skills.jsonl \
+  --index-dir runs/venus-50k-index \
+  --output runs/venus-rankings.jsonl
+
 python evaluation/search/evaluate.py score \
-  --rankings runs/venus-rankings.jsonl --output runs/venus-metrics.json
+  --rankings runs/venus-rankings.jsonl \
+  --output runs/venus-metrics.json
 ```
+
+评估 SkillRet 时，按[下载、转换和评测步骤](evaluation/search/README.md#skillret)操作。
 
 ### 2. 评估智能体
 
-按指南配置 Harbor，解压评测集，并设置 `model` 和 `model_url`。下面的命令会运行一个提供参考技能的任务。指南也说明了如何运行 `none`、`meta` 和 SkillEval v1。 [端到端指南](evaluation/end_to_end/README.md)
+按指南配置 Harbor，解压评测集，并设置 `model` 和 `model_url`。下面的命令会运行一个提供参考技能的任务。指南也说明了如何运行 `none` 和 `meta`。 [端到端指南](evaluation/end_to_end/README.md)
 
 ```bash
-python evaluation/end_to_end/run.py --setting gold --task-id 01fce2e98fba4d0c_q1 \
-  --model "$model" --model-url "$model_url" --output runs/venus-gold
+python evaluation/end_to_end/run.py \
+  --setting gold \
+  --task-id 01fce2e98fba4d0c_q1 \
+  --model "$model" \
+  --model-url "$model_url" \
+  --output runs/venus-gold
 ```
+
+评估 SkillEval v1 时，按[下载和评测步骤](evaluation/end_to_end/README.md#run-skilleval-v1)操作。
 
 ### 3. 训练检索器
 
@@ -82,16 +94,19 @@ python evaluation/end_to_end/run.py --setting gold --task-id 01fce2e98fba4d0c_q1
 
 ```bash
 torchrun --standalone --nproc-per-node=8 training/train.py \
-  --size 0.6b --base-model downloads/base-0.6b --training-data downloads/training \
+  --size 0.6b \
+  --base-model downloads/base-0.6b \
+  --training-data downloads/training \
   --skillret-queries downloads/skillret/data/queries/train.jsonl \
-  --skillret-skills downloads/skillret/data/skills/train.jsonl --output runs/train-0.6b
+  --skillret-skills downloads/skillret/data/skills/train.jsonl \
+  --output runs/train-0.6b
 ```
 
 ## Meta Skill
 
 我们也提供了一个可单独使用的 Meta Skill，用来搜索公开技能库，支持 ClawHub、skills.sh 和 Skill Grep。安装随附的 `skill-search` 命令后，就可以搜索和下载技能。 [Meta Skill 使用说明](skills/skill-search/README.md)
 
-（端到端评测使用评测集自带的 Meta Skill，搜索的是 Skill-Venus 技能库。运行方法见上面的[评估智能体](#2-评估智能体)和[端到端评测指南](evaluation/end_to_end/README.md#run-meta-with-bm25)。）
+（端到端评测使用评测集自带的 Meta Skill，搜索的是 Skill-Venus 技能库。运行方法见上面的[评估智能体](#2-评估智能体)和[端到端评测指南](evaluation/end_to_end/README.md#run-meta)。）
 
 ## 目录结构
 

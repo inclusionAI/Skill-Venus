@@ -9,20 +9,39 @@ Run from the repository root on Linux with Python 3.12. Create a fresh environme
 ```bash
 python3.12 -m venv .venv-training
 source .venv-training/bin/activate
-python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cu128
+
+python -m pip install torch==2.10.0 \
+  --index-url https://download.pytorch.org/whl/cu128
+
 python -m pip install setuptools wheel packaging ninja
-python -m pip install --no-build-isolation -r training/requirements.txt huggingface_hub
+
+python -m pip install --no-build-isolation \
+  -r training/requirements.txt huggingface_hub
 ```
 
 ## Download the data and base model
 
-The Skill-Venus download includes queries, positive pairs, and skill text. For SkillRet, download the training queries and their matching skill collection. [Skill-Venus training data](https://huggingface.co/datasets/inclusionAI/skill-venus-training) · [SkillRet](https://huggingface.co/datasets/ThakiCloud/SKILLRET)
+Download the Skill-Venus queries, positive pairs, and skill text. [Skill-Venus training data](https://huggingface.co/datasets/inclusionAI/skill-venus-training)
 
 ```bash
-hf download inclusionAI/skill-venus-training --repo-type dataset \
-  queries.jsonl positives.jsonl passages.jsonl.gz --local-dir downloads/training
-hf download ThakiCloud/SKILLRET data/queries/train.jsonl data/skills/train.jsonl \
-  --repo-type dataset --local-dir downloads/skillret
+hf download inclusionAI/skill-venus-training \
+  queries.jsonl positives.jsonl passages.jsonl.gz \
+  --repo-type dataset \
+  --local-dir downloads/training
+```
+
+Download the SkillRet training queries and their matching skills. The training code reads these files directly. [SkillRet training data](https://huggingface.co/datasets/ThakiCloud/SKILLRET)
+
+```bash
+hf download ThakiCloud/SKILLRET \
+  data/queries/train.jsonl data/skills/train.jsonl \
+  --repo-type dataset \
+  --local-dir downloads/skillret
+```
+
+Download the base model for the example below.
+
+```bash
 hf download Qwen/Qwen3-Embedding-0.6B --local-dir downloads/base-0.6b
 ```
 
@@ -32,7 +51,8 @@ The example uses eight GPUs. Set `--nproc-per-node` to the number of GPUs you us
 
 ```bash
 torchrun --standalone --nproc-per-node=8 training/train.py \
-  --size 0.6b --base-model downloads/base-0.6b \
+  --size 0.6b \
+  --base-model downloads/base-0.6b \
   --training-data downloads/training \
   --skillret-queries downloads/skillret/data/queries/train.jsonl \
   --skillret-skills downloads/skillret/data/skills/train.jsonl \

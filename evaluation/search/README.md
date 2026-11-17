@@ -4,61 +4,106 @@ Compare retrievers on SkillBench-Venus-S or SkillRet. For each query, the evalua
 
 ## Setup
 
-Run from the repository root. The examples use a GPU. Add `--device cpu` to the `retrieve` command to run on CPU.
+Run from the repository root. Install the evaluator and the Hugging Face CLI.
 
 ```bash
 python -m pip install -r evaluation/search/requirements.txt huggingface_hub
+```
+
+Download the Skill-Venus Embedding model.
+
+```bash
 model=downloads/skill-venus-0.6b
+
 hf download inclusionAI/skill-venus-embedding-0.6b --local-dir "$model"
 ```
 
-You can point `--model` to a downloaded 4B or 8B model, or to a [checkpoint you trained](../../training/README.md).
+The commands below use a GPU. Add `--device cpu` to `retrieve` to use CPU. You can point `--model` to the released 4B or 8B model, or to a [checkpoint you trained](../../training/README.md).
 
 ## SkillBench-Venus-S
 
-Extract the query and judgment files. Choose a size from the [Skill-Venus Corpus](https://huggingface.co/datasets/inclusionAI/skill-venus-corpus).
+Extract the benchmark and download the skill text. Choose `50k`, `100k`, `500k`, or `full`. [Skill-Venus Corpus](https://huggingface.co/datasets/inclusionAI/skill-venus-corpus)
 
 ```bash
 tar -xzf benchmarks/skillbench-venus-s.tar.gz -C benchmarks
+
 size=50k
 hf download inclusionAI/skill-venus-corpus "corpus-$size/skills.jsonl" \
-  --repo-type dataset --local-dir downloads/corpus
-python evaluation/search/evaluate.py retrieve \
-  --model "$model" --corpus "downloads/corpus/corpus-$size/skills.jsonl" \
-  --index-dir "runs/venus-$size-index" --output runs/venus-rankings.jsonl
-python evaluation/search/evaluate.py score \
-  --rankings runs/venus-rankings.jsonl --output runs/venus-metrics.json
+  --repo-type dataset \
+  --local-dir downloads/corpus
 ```
 
-Set `size` to `100k`, `500k`, or `full` to use another collection. Use a separate index directory for each model and corpus. Report the corpus size with your scores. The main paper results use `size=full`. [Paper results](../../README.md#skill-search-performance)
+Build the index and rank the skills for each query. Use a separate index directory for each model and corpus.
+
+```bash
+python evaluation/search/evaluate.py retrieve \
+  --model "$model" \
+  --corpus "downloads/corpus/corpus-$size/skills.jsonl" \
+  --index-dir "runs/venus-$size-index" \
+  --output runs/venus-rankings.jsonl
+```
+
+Score the rankings against the benchmark judgments.
+
+```bash
+python evaluation/search/evaluate.py score \
+  --rankings runs/venus-rankings.jsonl \
+  --output runs/venus-metrics.json
+```
+
+Report the corpus size with your scores. The main paper results use `size=full`. [Paper results](../../README.md#skill-search-performance)
 
 ### Use the prebuilt 0.6B index
 
-To evaluate the released Skill-Venus Embedding 0.6B model, download the index for your chosen corpus size and encode the queries only. Extract the benchmark and set `model` and `size` as shown above.
+With the released Skill-Venus Embedding 0.6B model, you can reuse the corpus embeddings and encode only the queries. Extract the benchmark and set `model` and `size` as shown above.
 
 ```bash
-hf download inclusionAI/skill-venus-corpus --repo-type dataset --local-dir downloads/corpus \
-  --include "corpus-$size/indexes/skill-venus-0.6b/*"
-python evaluation/search/evaluate.py retrieve --model "$model" \
+hf download inclusionAI/skill-venus-corpus \
+  --repo-type dataset \
+  --include "corpus-$size/indexes/skill-venus-0.6b/*" \
+  --local-dir downloads/corpus
+```
+
+Use this ranking command in place of the one above. Then score `runs/venus-rankings.jsonl` as shown above. You can also pass `--corpus` to verify the index against a local copy of `skills.jsonl`.
+
+```bash
+python evaluation/search/evaluate.py retrieve \
+  --model "$model" \
   --prebuilt-index "downloads/corpus/corpus-$size/indexes/skill-venus-0.6b" \
   --output runs/venus-rankings.jsonl
 ```
 
-Score these rankings with the same `score` command. You can also pass `--corpus` to verify the index against a local copy of `skills.jsonl`.
-
 ## SkillRet
 
-Download the pinned SkillRet test split from Hugging Face and convert it to a corpus, queries, and relevance judgments. Pass `--source` to use an existing upstream snapshot.
+After [Setup](#setup), run the preparation script in a new output directory. It downloads the test split and writes `queries.jsonl`, `skills.jsonl`, and `qrels.tsv`. This evaluation uses SkillRet's own skill collection. [SkillRet dataset](https://huggingface.co/datasets/ThakiCloud/SKILLRET)
 
 ```bash
-python benchmarks/prepare_external.py skillret --output downloads/skillret-test
+python benchmarks/prepare_external.py skillret \
+  --output downloads/skillret-test
+```
+
+If you already downloaded the split, add `--source /path/to/skillret-snapshot`. Use the directory containing the upstream `data/queries/test.jsonl`, `data/skills/test.jsonl`, and `data/qrels/test.jsonl`.
+
+Run the model on the converted SkillRet collection and queries.
+
+```bash
 python evaluation/search/evaluate.py retrieve \
-  --model "$model" --corpus downloads/skillret-test/skills.jsonl \
-  --queries downloads/skillret-test/queries.jsonl --index-dir runs/skillret-index \
+  --model "$model" \
+  --corpus downloads/skillret-test/skills.jsonl \
+  --queries downloads/skillret-test/queries.jsonl \
+  --index-dir runs/skillret-index \
   --output runs/skillret-rankings.jsonl
-python evaluation/search/evaluate.py score --skillret \
-  --queries downloads/skillret-test/queries.jsonl --qrels downloads/skillret-test/qrels.tsv \
-  --rankings runs/skillret-rankings.jsonl --output runs/skillret-metrics.json
+```
+
+Score the rankings with SkillRet's relevance judgments. `--skillret` adds Recall@10 and nDCG@10.
+
+```bash
+python evaluation/search/evaluate.py score \
+  --skillret \
+  --queries downloads/skillret-test/queries.jsonl \
+  --qrels downloads/skillret-test/qrels.tsv \
+  --rankings runs/skillret-rankings.jsonl \
+  --output runs/skillret-metrics.json
 ```
 
 ## Score your own rankings

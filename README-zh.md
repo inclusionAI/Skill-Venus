@@ -44,7 +44,7 @@ Skill-Venus 根据智能体在执行任务时发出的搜索请求，查找能�
 | 发布内容 | 包含文件 |
 | --- | --- |
 | Skill-Venus Embedding | [0.6B](https://huggingface.co/inclusionAI/skill-venus-embedding-0.6b)、[4B](https://huggingface.co/inclusionAI/skill-venus-embedding-4b) 和 [8B](https://huggingface.co/inclusionAI/skill-venus-embedding-8b) 模型权重及评测结果 |
-| [Skill-Venus Corpus](https://huggingface.co/datasets/inclusionAI/skill-venus-corpus) | 四档技能库（50k、100k、500k 和全量），提供技能文本、完整技能包以及 BM25 和 Qwen3 索引 |
+| [Skill-Venus Corpus](https://huggingface.co/datasets/inclusionAI/skill-venus-corpus) | 四档技能库（50k、100k、500k 和全量），提供技能文本、完整技能包，以及 BM25、Qwen3-Embedding-0.6B 和 Skill-Venus Embedding 0.6B 的预建索引 |
 | [SkillBench-Venus](https://huggingface.co/datasets/inclusionAI/skillbench-venus) | SkillBench-Venus-S 的 1,000 条搜索请求及相关性标注，以及 SkillBench-Venus-E 的 250 个任务和评分程序 |
 | [Skill-Venus 训练数据](https://huggingface.co/datasets/inclusionAI/skill-venus-training) | 智能体搜索请求、正负例技能 ID 及对应的技能文本 |
 
@@ -96,25 +96,20 @@ torchrun --standalone --nproc-per-node=8 training/train.py \
 ## 目录结构
 
 ```text
-assets/            论文概览图和结果图
-benchmarks/        评测集压缩包
-skills/
-  skill-search/    Meta Skill 和命令行工具
-training/          检索器训练
-evaluation/
-  search/          技能检索和指标计算
-  end_to_end/      智能体运行、技能搜索和下载、评分
-docker/            智能体、评分和网络控制镜像
+skill-venus/
+├── assets/                  # 论文插图
+├── benchmarks/
+│   ├── prepare_external.py
+│   ├── skillbench-venus-e.tar.gz
+│   └── skillbench-venus-s.tar.gz
+├── docker/                  # 评测镜像
+├── evaluation/
+│   ├── end_to_end/          # 智能体运行与评分
+│   └── search/              # 技能检索与指标计算
+├── skills/
+│   └── skill-search/        # Meta Skill 和命令行工具
+└── training/                # Embedding 模型训练
 ```
-
-评测指南里有各压缩包的解压命令。
-
-| 压缩包 | 评测集 |
-| --- | --- |
-| [skillbench-venus-s.tar.gz](benchmarks/skillbench-venus-s.tar.gz) | SkillBench-Venus-S |
-| [skillbench-venus-e.tar.gz](benchmarks/skillbench-venus-e.tar.gz) | SkillBench-Venus-E |
-| [skillret.tar.gz](benchmarks/skillret.tar.gz) | SkillRet 测试集 |
-| [skilleval-v1.tar.gz](benchmarks/skilleval-v1.tar.gz) | SkillEval v1 |
 
 ## 引用
 

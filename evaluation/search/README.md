@@ -48,11 +48,10 @@ Score these rankings with the same `score` command. You can also pass `--corpus`
 
 ## SkillRet
 
-Prepare the corpus, queries, and qrels from the bundled SkillRet test split.
+Download the pinned SkillRet test split from Hugging Face and convert it to a corpus, queries, and relevance judgments. Pass `--source` to use an existing upstream snapshot.
 
 ```bash
-tar -xzf benchmarks/skillret.tar.gz -C benchmarks
-python benchmarks/skillret/prepare.py --output downloads/skillret-test
+python benchmarks/prepare_external.py skillret --output downloads/skillret-test
 python evaluation/search/evaluate.py retrieve \
   --model "$model" --corpus downloads/skillret-test/skills.jsonl \
   --queries downloads/skillret-test/queries.jsonl --index-dir runs/skillret-index \

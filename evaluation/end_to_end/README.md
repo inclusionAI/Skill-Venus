@@ -87,11 +87,12 @@ Pass `--ranker module:function` to `serve_corpus.py`. Your `rank(query, top_k)` 
 
 ## Run SkillEval v1
 
-Set `model` and `model_url` as in the SkillBench-Venus-E example.
+Download the pinned SkillEval v1 dataset from Hugging Face. Add `--source` to use an existing upstream snapshot. Set `model` and `model_url` as in the SkillBench-Venus-E example.
 
 ```bash
-tar --no-same-owner -xzf benchmarks/skilleval-v1.tar.gz -C benchmarks
-python evaluation/end_to_end/run.py --benchmark skilleval --setting gold \
+python -m pip install huggingface_hub
+python benchmarks/prepare_external.py skilleval --output downloads/skilleval-v1
+python evaluation/end_to_end/run.py --benchmark skilleval --dataset downloads/skilleval-v1 --setting gold \
   --task-id sb-skillssh-evalhard100-20260707-r00-k1-0001-github-actions-docs \
   --model "$model" --model-url "$model_url" --output runs/skilleval-gold
 ```

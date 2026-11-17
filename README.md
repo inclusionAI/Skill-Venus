@@ -44,7 +44,7 @@ We compare task scores and skill search metrics across retrievers for three agen
 | Release | Contents |
 | --- | --- |
 | Skill-Venus Embedding | [0.6B](https://huggingface.co/inclusionAI/skill-venus-embedding-0.6b), [4B](https://huggingface.co/inclusionAI/skill-venus-embedding-4b), and [8B](https://huggingface.co/inclusionAI/skill-venus-embedding-8b) checkpoints and evaluation results |
-| [Skill-Venus Corpus](https://huggingface.co/datasets/inclusionAI/skill-venus-corpus) | Skill text, complete skill packages, and BM25 and Qwen3 indexes in 50k, 100k, 500k, and full collections |
+| [Skill-Venus Corpus](https://huggingface.co/datasets/inclusionAI/skill-venus-corpus) | Skill text, complete skill packages, and prebuilt indexes for BM25, Qwen3-Embedding-0.6B, and Skill-Venus Embedding 0.6B in 50k, 100k, 500k, and full collections |
 | [SkillBench-Venus](https://huggingface.co/datasets/inclusionAI/skillbench-venus) | 1,000 queries with relevance judgments for SkillBench-Venus-S and 250 tasks with graders for SkillBench-Venus-E |
 | [Skill-Venus training data](https://huggingface.co/datasets/inclusionAI/skill-venus-training) | Agent queries, positive and negative skill IDs, and the corresponding skill text |
 
@@ -96,25 +96,20 @@ We also provide a standalone Meta Skill for searching public skill catalogs. It 
 ## Repository Layout
 
 ```text
-assets/            Paper overview and result figures
-benchmarks/        Benchmark archives
-skills/
-  skill-search/    Meta Skill and its CLI
-training/          Retriever training
-evaluation/
-  search/          Retrieval and ranking metrics
-  end_to_end/      Agent runs, skill search and fetch, and grading
-docker/            Agent, grader, and network images
+skill-venus/
+├── assets/                  # Paper figures
+├── benchmarks/
+│   ├── prepare_external.py
+│   ├── skillbench-venus-e.tar.gz
+│   └── skillbench-venus-s.tar.gz
+├── docker/                  # Evaluation images
+├── evaluation/
+│   ├── end_to_end/          # Agent runs and grading
+│   └── search/              # Skill search and metrics
+├── skills/
+│   └── skill-search/        # Meta Skill and CLI
+└── training/                # Embedding model training
 ```
-
-The evaluation guides show how to extract the bundled archives.
-
-| Archive | Benchmark |
-| --- | --- |
-| [skillbench-venus-s.tar.gz](benchmarks/skillbench-venus-s.tar.gz) | SkillBench-Venus-S |
-| [skillbench-venus-e.tar.gz](benchmarks/skillbench-venus-e.tar.gz) | SkillBench-Venus-E |
-| [skillret.tar.gz](benchmarks/skillret.tar.gz) | SkillRet test split |
-| [skilleval-v1.tar.gz](benchmarks/skilleval-v1.tar.gz) | SkillEval v1 |
 
 ## Citation
 

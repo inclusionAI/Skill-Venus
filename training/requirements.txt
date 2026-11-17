@@ -3,3 +3,4 @@ transformers==5.3.0
 sentence-transformers==5.4.1
 safetensors>=0.6
 flash-attn==2.8.3
+langchain==0.3.30

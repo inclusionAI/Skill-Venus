@@ -1,0 +1,5 @@
+[project]
+name = "skill-venus"
+version = "0.1.0"
+description = "Training and evaluation for agent-oriented skill search"
+requires-python = ">=3.12"

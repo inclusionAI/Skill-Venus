@@ -1,0 +1,12 @@
+.venv/
+/.venv-training/
+__pycache__/
+*.pyc
+/skills/skill-search/cli/build/
+/skills/skill-search/cli/*.egg-info/
+runs/
+downloads/
+/benchmarks/skillbench-venus-e/
+/benchmarks/skillbench-venus-s/
+/benchmarks/skillret/
+/benchmarks/skilleval-v1/

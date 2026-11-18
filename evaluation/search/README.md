@@ -18,7 +18,7 @@ model=downloads/skill-venus-0.6b
 hf download inclusionAI/skill-venus-embedding-0.6b --local-dir "$model"
 ```
 
-The commands below use a GPU. Add `--device cpu` to `retrieve` to use CPU. You can point `--model` to the released 4B or 8B model, or to a [checkpoint you trained](../../training/README.md).
+The commands below use a GPU. Add `--device cpu` to `retrieve` to use CPU. Set `--model` to the downloaded model or a [checkpoint you trained](../../training/README.md).
 
 ## SkillBench-Venus-S
 
@@ -55,7 +55,7 @@ Report the corpus size with your scores. The main paper results use `size=full`.
 
 ### Use the prebuilt 0.6B index
 
-With the released Skill-Venus Embedding 0.6B model, you can reuse the corpus embeddings and encode only the queries. Extract the benchmark and set `model` and `size` as shown above.
+With the released model, you can reuse the corpus embeddings and encode only the queries. Extract the benchmark and set `model` and `size` as shown above.
 
 ```bash
 hf download inclusionAI/skill-venus-corpus \

@@ -1,6 +1,6 @@
 # Train a skill retriever
 
-Fine-tune Qwen3-Embedding on Skill-Venus and SkillRet. At each step of the data schedule, the trainer pairs one batch from each dataset and shuffles their order within the pair. Both batches have the same size.
+Fine-tune Qwen3-Embedding-0.6B on Skill-Venus and SkillRet. At each step of the data schedule, the trainer pairs one batch from each dataset and shuffles their order within the pair. Both batches have the same size.
 
 ## Setup
 
@@ -58,7 +58,5 @@ torchrun --standalone --nproc-per-node=8 training/train.py \
   --skillret-skills downloads/skillret/data/skills/train.jsonl \
   --output runs/train-0.6b
 ```
-
-For 4B or 8B, set `--size` to `4b` or `8b` and point `--base-model` to the corresponding Qwen3-Embedding checkpoint. Use a new output directory for each run.
 
 The trainer saves the model, tokenizer, and `retrieval_config.json` in `E1/` under `--output`. Pass `--model runs/train-0.6b/E1` to the evaluator for the run above. [Retrieval evaluation](../evaluation/search/README.md)

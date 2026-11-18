@@ -6,7 +6,7 @@
 
 [项目概览](#项目概览) · [主要结果](#主要结果) · [数据与训练流程](#数据与训练流程) · [模型和数据](#模型和数据) · [快速开始](#快速开始) · [Meta Skill](#meta-skill) · [目录结构](#目录结构) · [引用](#引用)
 
-Skill-Venus 根据智能体在执行任务时发出的搜索请求，查找能用得上的技能。项目提供 embedding 模型、技能库和评测数据，可分别评估技能检索和任务完成情况。
+Skill-Venus 根据智能体在执行任务时发出的搜索请求，查找能用得上的技能。项目提供技能检索模型、技能库，以及用于评估检索和任务完成效果的基准数据。
 
 ![Skill-Venus 的研究动机及在 SkillBench-Venus-S 和 SkillBench-Venus-E 上的结果](assets/skill-venus-overview.png)
 
@@ -43,7 +43,7 @@ Skill-Venus 根据智能体在执行任务时发出的搜索请求，查找能�
 
 | 发布内容 | 包含文件 |
 | --- | --- |
-| Skill-Venus Embedding | [0.6B](https://huggingface.co/inclusionAI/skill-venus-embedding-0.6b)、[4B](https://huggingface.co/inclusionAI/skill-venus-embedding-4b) 和 [8B](https://huggingface.co/inclusionAI/skill-venus-embedding-8b) 模型权重及评测结果 |
+| [Skill-Venus Embedding 0.6B](https://huggingface.co/inclusionAI/skill-venus-embedding-0.6b) | 模型权重及评测结果 |
 | [Skill-Venus Corpus](https://huggingface.co/datasets/inclusionAI/skill-venus-corpus) | 四档技能库（50k、100k、500k 和全量），提供技能文本、完整技能包，以及 BM25、Qwen3-Embedding-0.6B 和 Skill-Venus Embedding 0.6B 的预建索引 |
 | [SkillBench-Venus](https://huggingface.co/datasets/inclusionAI/skillbench-venus) | SkillBench-Venus-S 的 1,000 条搜索请求及相关性标注，以及 SkillBench-Venus-E 的 250 个任务和评分程序 |
 | [Skill-Venus 训练数据](https://huggingface.co/datasets/inclusionAI/skill-venus-training) | 智能体搜索请求、正负例技能 ID 及对应的技能文本 |
@@ -90,7 +90,7 @@ python evaluation/end_to_end/run.py \
 
 ### 3. 训练检索器
 
-训练前先下载 Skill-Venus 和 SkillRet 两套训练数据以及基础模型。指南涵盖 0.6B、4B 和 8B 三档模型。 [训练指南](training/README.md)
+训练前先下载 Skill-Venus 和 SkillRet 两套训练数据，以及 Qwen3-Embedding-0.6B 底座。 [训练指南](training/README.md)
 
 ```bash
 torchrun --standalone --nproc-per-node=8 training/train.py \

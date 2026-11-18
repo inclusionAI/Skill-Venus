@@ -4,9 +4,9 @@
 
 [简体中文](README-zh.md)
 
-[Overview](#overview) · [Main Results](#main-results) · [Data Pipeline](#data-pipeline) · [Models and Data](#models-and-data) · [Quick Start](#quick-start) · [Meta Skill](#meta-skill) · [Repository Layout](#repository-layout) · [Citation](#citation)
+[Overview](#overview) · [Main Results](#main-results) · [Data Pipeline](#data-pipeline) · [Model and Data](#model-and-data) · [Quick Start](#quick-start) · [Meta Skill](#meta-skill) · [Repository Layout](#repository-layout) · [Citation](#citation)
 
-Skill-Venus learns to find useful skills for the queries agents issue while working on a task. It provides embedding models, a skill corpus, and benchmarks for measuring skill search and task performance.
+Skill-Venus learns to find useful skills for the queries agents issue while working on a task. The project provides an embedding model for skill search, a skill corpus, and benchmarks for retrieval and task completion.
 
 ![Skill-Venus motivation and results on SkillBench-Venus-S and SkillBench-Venus-E](assets/skill-venus-overview.png)
 
@@ -39,11 +39,11 @@ We compare task scores and skill search metrics across retrievers for three agen
 2. **Collect training signals from agent runs.** We extract the queries agents issue and label skills using their relevance to the query, whether the agent applies them, and whether they help the agent make progress.
 3. **Train retrievers.** We mix batches from Skill-Venus and SkillRet. The contrastive loss excludes known positives from the in-batch negatives. [Training guide](training/README.md)
 
-## Models and Data
+## Model and Data
 
 | Release | Contents |
 | --- | --- |
-| Skill-Venus Embedding | [0.6B](https://huggingface.co/inclusionAI/skill-venus-embedding-0.6b), [4B](https://huggingface.co/inclusionAI/skill-venus-embedding-4b), and [8B](https://huggingface.co/inclusionAI/skill-venus-embedding-8b) checkpoints and evaluation results |
+| [Skill-Venus Embedding 0.6B](https://huggingface.co/inclusionAI/skill-venus-embedding-0.6b) | Model weights and evaluation results |
 | [Skill-Venus Corpus](https://huggingface.co/datasets/inclusionAI/skill-venus-corpus) | Skill text, complete skill packages, and prebuilt indexes for BM25, Qwen3-Embedding-0.6B, and Skill-Venus Embedding 0.6B in 50k, 100k, 500k, and full collections |
 | [SkillBench-Venus](https://huggingface.co/datasets/inclusionAI/skillbench-venus) | 1,000 queries with relevance judgments for SkillBench-Venus-S and 250 tasks with graders for SkillBench-Venus-E |
 | [Skill-Venus training data](https://huggingface.co/datasets/inclusionAI/skill-venus-training) | Agent queries, positive and negative skill IDs, and the corresponding skill text |
@@ -90,7 +90,7 @@ For SkillEval v1, follow the [download and evaluation steps](evaluation/end_to_e
 
 ### 3. Train a retriever
 
-Download both training datasets and the base model before launching training. The guide covers the 0.6B, 4B, and 8B checkpoints. [Training guide](training/README.md)
+Download the Skill-Venus and SkillRet training datasets and the Qwen3-Embedding-0.6B base model. [Training guide](training/README.md)
 
 ```bash
 torchrun --standalone --nproc-per-node=8 training/train.py \

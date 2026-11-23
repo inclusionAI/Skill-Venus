@@ -4,20 +4,27 @@
 
 [English](README.md)
 
-[项目概览](#项目概览) · [主要结果](#主要结果) · [数据与训练流程](#数据与训练流程) · [模型和数据](#模型和数据) · [快速开始](#快速开始) · [Meta Skill](#meta-skill) · [目录结构](#目录结构) · [引用](#引用)
+[项目概览](#项目概览) · [主要结果](#主要结果) · [数据与训练流程](#数据与训练流程) · [快速开始](#快速开始) · [Meta Skill](#meta-skill) · [引用](#引用)
 
-Skill-Venus 根据智能体在执行任务时发出的搜索请求，查找能用得上的技能。项目提供技能检索模型、技能库，以及用于评估检索和任务完成效果的基准数据。
+技能把可复用的操作说明、脚本和示例交给智能体。**技能搜索也应该服务于智能体执行任务时的需要。** 用户通常只给出任务目标。智能体跑到具体步骤，看到工具返回的结果、遇到陌生的文件格式或发现某一步失败，才知道下一步需要什么技能。
+
+部分技能检索工作以完整的用户请求为输入来训练和评估模型。**Skill-Venus 把技能搜索放进任务执行过程**，关注智能体在执行中发出的查询，以及找到的技能能不能帮它推进任务。我们构建了 **Meta Skill**，让智能体根据当前需要发起搜索、查看候选并获取技能。为了训练**面向智能体的技能检索模型**，我们从运行轨迹中提取这类查询，并根据技能是否相关、智能体是否采用它、采用后任务有没有进展来标注训练样本。
+
+与 Qwen3-Embedding-0.6B 相比，Skill-Venus 在 SkillBench-Venus-S 上的 Recall@5 提高了 **9.94 个百分点**。在三个智能体的端到端评测中，任务得分平均提高 **6.3%**，技能搜索次数平均减少 **26.4%**。
 
 ![Skill-Venus 的研究动机及在 SkillBench-Venus-S 和 SkillBench-Venus-E 上的结果](assets/skill-venus-overview.png)
 
 ## 项目概览
 
-智能体在任务的不同阶段需要不同的技能。Skill-Venus 用智能体在执行过程中发出的搜索请求训练检索器，并根据运行记录判断哪些技能帮得上忙。评测时，智能体可以在需要时搜索并获取完整的技能包。
-
-| 评测集 | 评测内容 | 使用指南 |
-| --- | --- | --- |
-| SkillBench-Venus-S | 用智能体运行记录中的 1,000 条搜索请求评估技能检索效果 | [检索评测](evaluation/search/README.md) |
-| SkillBench-Venus-E | 用 250 个可执行任务，评估智能体在 `none`、`gold`、`meta` 三种设置下的任务完成情况 | [端到端评测](evaluation/end_to_end/README.md#run-skillbench-venus-e) |
+| 发布内容 | 内容与用途 |
+| --- | --- |
+| [Skill-Venus Embedding 0.6B](https://huggingface.co/inclusionAI/skill-venus-embedding-0.6b) | 模型权重及评测结果 |
+| [Skill-Venus Corpus](https://huggingface.co/datasets/inclusionAI/skill-venus-corpus) | 四档技能库（50k、100k、500k 和全量），提供技能文本、完整技能包，以及 BM25、Qwen3-Embedding-0.6B 和 Skill-Venus Embedding 0.6B 的预建索引 |
+| [SkillBench-Venus-S](https://huggingface.co/datasets/inclusionAI/skillbench-venus#skillbench-venus-s) | 用智能体运行记录中的 1,000 条搜索请求及相关性标注评估技能检索效果。 [检索评测指南](evaluation/search/README.md#skillbench-venus-s) |
+| [SkillBench-Venus-E](https://huggingface.co/datasets/inclusionAI/skillbench-venus#skillbench-venus-e) | 250 个可执行任务及评分程序，用于评估智能体在 `none`、`gold`、`meta` 三种设置下的任务完成情况。 [端到端评测指南](evaluation/end_to_end/README.md#run-skillbench-venus-e) |
+| [Skill-Venus 训练数据](https://huggingface.co/datasets/inclusionAI/skill-venus-training) | 部分训练数据，包含智能体查询、正负例技能及对应正文 |
+| [Meta Skill](skills/skill-search/README.md) | 让智能体从公开技能库或本地 Skill-Venus 服务查找并下载技能 |
+| [训练代码](training/README.md) · [评测代码](evaluation/search/README.md) | 检索器训练、检索评测及[端到端评测](evaluation/end_to_end/README.md) |
 
 ## 主要结果
 
@@ -39,20 +46,29 @@ Skill-Venus 根据智能体在执行任务时发出的搜索请求，查找能�
 2. **从运行记录中收集训练数据。** 提取智能体发出的搜索请求，再根据技能与请求是否相关、智能体是否用到了技能，以及技能有没有推动任务进展进行标注。
 3. **训练检索器。** 混合使用 Skill-Venus 和 SkillRet 的训练批次。计算对比损失时，将已知正例从批内负例中排除。 [训练指南](training/README.md)
 
-## 模型和数据
-
-| 发布内容 | 包含文件 |
-| --- | --- |
-| [Skill-Venus Embedding 0.6B](https://huggingface.co/inclusionAI/skill-venus-embedding-0.6b) | 模型权重及评测结果 |
-| [Skill-Venus Corpus](https://huggingface.co/datasets/inclusionAI/skill-venus-corpus) | 四档技能库（50k、100k、500k 和全量），提供技能文本、完整技能包，以及 BM25、Qwen3-Embedding-0.6B 和 Skill-Venus Embedding 0.6B 的预建索引 |
-| [SkillBench-Venus](https://huggingface.co/datasets/inclusionAI/skillbench-venus) | SkillBench-Venus-S 的 1,000 条搜索请求及相关性标注，以及 SkillBench-Venus-E 的 250 个任务和评分程序 |
-| [Skill-Venus 训练数据](https://huggingface.co/datasets/inclusionAI/skill-venus-training) | 智能体搜索请求、正负例技能 ID 及对应的技能文本 |
-
 ## 快速开始
 
 ```bash
 git clone https://github.com/inclusionAI/Skill-Venus.git
 cd Skill-Venus
+```
+
+### 目录结构
+
+```text
+skill-venus/
+├── assets/                  # 论文插图
+├── benchmarks/
+│   ├── prepare_external.py
+│   ├── skillbench-venus-e.tar.gz
+│   └── skillbench-venus-s.tar.gz
+├── docker/                  # 评测镜像
+├── evaluation/
+│   ├── end_to_end/          # 智能体运行与评分
+│   └── search/              # 技能检索与指标计算
+├── skills/
+│   └── skill-search/        # Meta Skill 和命令行工具
+└── training/                # Embedding 模型训练
 ```
 
 ### 1. 评估检索器
@@ -86,7 +102,7 @@ python evaluation/end_to_end/run.py \
   --output runs/venus-gold
 ```
 
-评估 SkillEval v1 时，按[下载和评测步骤](evaluation/end_to_end/README.md#run-skilleval-v1)操作。
+如需评估智能体按需搜索技能的效果，可以[用 Skill-Venus 检索模型跑 `meta`](evaluation/end_to_end/README.md#use-skill-venus-embedding)。评估 SkillEval v1 时，按[下载和评测步骤](evaluation/end_to_end/README.md#run-skilleval-v1)操作。
 
 ### 3. 训练检索器
 
@@ -104,27 +120,17 @@ torchrun --standalone --nproc-per-node=8 training/train.py \
 
 ## Meta Skill
 
-我们也提供了一个可单独使用的 Meta Skill，用来搜索公开技能库，支持 ClawHub、skills.sh 和 Skill Grep。安装随附的 `skill-search` 命令后，就可以搜索和下载技能。 [Meta Skill 使用说明](skills/skill-search/README.md)
+把 Meta Skill 装到智能体的技能目录，再安装随附的 `skill-search` 命令。默认搜索 ClawHub，也可以切换到 skills.sh、Skill Grep 或本地 Skill-Venus 服务。 [安装说明](skills/skill-search/README.md)
 
-（端到端评测使用评测集自带的 Meta Skill，搜索的是 Skill-Venus 技能库。运行方法见上面的[评估智能体](#2-评估智能体)和[端到端评测指南](evaluation/end_to_end/README.md#run-meta)。）
+本地使用时，先下载所选档位的 [Skill-Venus Corpus 索引和技能包](evaluation/end_to_end/README.md#download-the-corpus-files)，再用 Skill-Venus Embedding 和同档索引[启动本地搜索服务](evaluation/end_to_end/README.md#use-skill-venus-embedding)。在启动智能体的环境里设置后端和服务地址即可。
 
-## 目录结构
-
-```text
-skill-venus/
-├── assets/                  # 论文插图
-├── benchmarks/
-│   ├── prepare_external.py
-│   ├── skillbench-venus-e.tar.gz
-│   └── skillbench-venus-s.tar.gz
-├── docker/                  # 评测镜像
-├── evaluation/
-│   ├── end_to_end/          # 智能体运行与评分
-│   └── search/              # 技能检索与指标计算
-├── skills/
-│   └── skill-search/        # Meta Skill 和命令行工具
-└── training/                # Embedding 模型训练
+```bash
+export SKILL_SEARCH_BACKEND=skill-venus
+export SKILL_SEARCH_URL=http://127.0.0.1:8770
+skill-search search "inspect Redis instance backups"
 ```
+
+把搜索结果里的技能 ID 传给 `skill-search fetch`，就能获取技能正文和附件。
 
 ## 开源许可
 

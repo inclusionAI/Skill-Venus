@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "skill-venus-cli"
 version = "0.1.0"
-description = "Search and fetch agent skills from public catalogs"
+description = "Search and fetch agent skills from public catalogs or a local Skill-Venus service"
 requires-python = ">=3.9"
 
 [project.scripts]

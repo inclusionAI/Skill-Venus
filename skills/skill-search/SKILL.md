@@ -1,11 +1,11 @@
 ---
 name: skill-search
-description: Find and load task-relevant skills from public catalogs. Search proactively before substantive analysis, research, document creation, or specialized testing, review, and troubleshooting when a skill could improve the work, even in a familiar area. Also search for unfamiliar tools or workflows, uncertain implementation or verification steps, or when the user asks to find skills. Skip simple answers from context, basic edits, and routine operations that need no specialized guidance.
+description: Find and load task-relevant skills from public catalogs or a local Skill-Venus service. Search proactively before substantive analysis, research, document creation, or specialized testing, review, and troubleshooting when a skill could improve the work, even in a familiar area. Also search for unfamiliar tools or workflows, uncertain implementation or verification steps, or when the user asks to find skills. Skip simple answers from context, basic edits, and routine operations that need no specialized guidance.
 ---
 
 # Skill Search
 
-Use the bundled `skill-search` CLI to find and load skills for the current task. See the [README](README.md) for installation and catalog settings.
+Use the bundled `skill-search` CLI to find and load skills for the current task. See the [README](README.md) for installation and backend settings.
 
 ## When to search
 
@@ -39,9 +39,9 @@ Split independent needs when they become relevant, such as analyzing data and pr
 skill-search search "extract tables from PDF" --top-k 5
 ```
 
-ClawHub is the default catalog. For one search, put `--backend clawhub`, `--backend skills-sh`, or `--backend skill-grep` before `search`. The default is up to five candidates. Use `--top-k` to request between one and ten.
+Use the configured backend. ClawHub is the default. For one search, put `--backend` and one of `clawhub`, `skills-sh`, `skill-grep`, or `skill-venus` before `search`. Use `skill-venus` with a configured local service. The default is up to five candidates. Use `--top-k` to request between one and ten.
 
-Search returns a JSON object with the catalog, query, and candidate metadata. The example shows one candidate.
+Search returns a JSON object with the backend, query, and candidate metadata. The example shows one candidate.
 
 ```json
 {
@@ -64,7 +64,7 @@ When the user asks for recommendations, give the best matches with a source link
 
 ### 3. Fetch the selected skill
 
-Pass the exact `skill_id` from the result, including its catalog prefix. Fetch uses that prefix to select the source.
+Pass the exact `skill_id` from the result, including its backend prefix. Fetch uses that prefix to select the source.
 
 ```bash
 skill-search fetch 'clawhub:awspace/pdf'

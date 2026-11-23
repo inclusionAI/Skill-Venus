@@ -229,16 +229,25 @@ def main():
     run.add_argument("--ranker", help="Optional Python callable as module:function")
     run.add_argument("--qwen3-model", type=Path)
     run.add_argument("--qwen3-index", type=Path)
+    run.add_argument("--skill-venus-model", type=Path)
+    run.add_argument("--skill-venus-index", type=Path)
     run.add_argument("--device", default="cuda:0")
     args = parser.parse_args()
     if args.command == "index":
         build_index(args.corpus, args.index)
     else:
-        if bool(args.qwen3_model) != bool(args.qwen3_index) or (args.ranker and args.qwen3_model):
-            parser.error("Use --ranker or the pair --qwen3-model and --qwen3-index")
+        if bool(args.qwen3_model) != bool(args.qwen3_index):
+            parser.error("--qwen3-model and --qwen3-index must be used together")
+        if bool(args.skill_venus_model) != bool(args.skill_venus_index):
+            parser.error("--skill-venus-model and --skill-venus-index must be used together")
+        if sum(map(bool, (args.ranker, args.qwen3_model, args.skill_venus_model))) > 1:
+            parser.error("Choose one retriever: --ranker, --qwen3-model, or --skill-venus-model")
         if args.qwen3_model:
             from retriever import Qwen3Ranker
             ranker = Qwen3Ranker(args.qwen3_model, args.qwen3_index, args.device)
+        elif args.skill_venus_model:
+            from retriever import SkillVenusRanker
+            ranker = SkillVenusRanker(args.skill_venus_model, args.skill_venus_index, args.device)
         else:
             ranker = load_ranker(args.ranker) if args.ranker else None
         serve(args.index, args.skills_dir, args.host, args.port, ranker, args.skill_archives)

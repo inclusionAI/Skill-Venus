@@ -1,7 +1,8 @@
-"""Serve precomputed Qwen3 document embeddings with exact inner-product search."""
+"""Serve precomputed document embeddings with exact inner-product search."""
 import hashlib
 import json
 from pathlib import Path
+import sys
 from threading import Lock
 
 
@@ -55,3 +56,27 @@ class Qwen3Ranker:
             scores = self.vectors @ vector
             top = scores.topk(min(top_k, len(self.ids))).indices.tolist()
         return [self.ids[i] for i in top]
+
+
+class SkillVenusRanker:
+    def __init__(self, model, index, device):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "search"))
+        from skill_venus_retrieval.encoder import Encoder
+        from skill_venus_retrieval.index import model_fingerprint, open_index, top_k
+
+        manifest = json.loads((index / "manifest.json").read_text())
+        settings = json.loads((model / "retrieval_config.json").read_text())
+        self.corpus_sha256 = manifest["corpus_sha256"]
+        self.vectors, self.ids = open_index(
+            index, {"model_fingerprint": model_fingerprint(model)}, settings["embedding_dimension"],
+        )
+        self.encode = Encoder(model, settings, device)
+        self.prefix = settings["query_prefix"]
+        self.top_k = top_k
+        self.lock = Lock()
+
+    def __call__(self, query, top_k):
+        with self.lock:
+            vector = self.encode([self.prefix + query.strip()])
+            indices, _ = self.top_k(vector, self.vectors, top_k, block_size=65536)
+        return [self.ids[i] for i in indices[0]]

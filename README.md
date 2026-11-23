@@ -4,20 +4,27 @@
 
 [简体中文](README-zh.md)
 
-[Overview](#overview) · [Main Results](#main-results) · [Data Pipeline](#data-pipeline) · [Model and Data](#model-and-data) · [Quick Start](#quick-start) · [Meta Skill](#meta-skill) · [Repository Layout](#repository-layout) · [Citation](#citation)
+[Overview](#overview) · [Main Results](#main-results) · [Data Pipeline](#data-pipeline) · [Quick Start](#quick-start) · [Meta Skill](#meta-skill) · [Citation](#citation)
 
-Skill-Venus learns to find useful skills for the queries agents issue while working on a task. The project provides an embedding model for skill search, a skill corpus, and benchmarks for retrieval and task completion.
+Skills give agents reusable instructions, scripts, and examples. Skill search should meet the agent's needs as the task unfolds. The initial request rarely spells out every capability an agent will need. A tool response, an unexpected file format, or a failed step can reveal what the agent needs to learn next.
+
+Some skill retrieval work trains and evaluates models on complete user requests. **Skill-Venus brings skill search into task execution**, focusing on the queries agents issue as they work and whether the skills they find help them make progress. The **Meta Skill** helps agents describe their current need, inspect search results, and fetch skills. To train an **agent-oriented skill retriever** for these queries, we extract actual searches from agent traces and label skills by their relevance, whether agents used them, and whether that use helped advance the task.
+
+Compared with Qwen3-Embedding-0.6B, Skill-Venus improves Recall@5 on SkillBench-Venus-S by **9.94 percentage points**. Across three agents, it raises end-to-end task scores by **6.3%** and reduces skill search calls by **26.4%** on average.
 
 ![Skill-Venus motivation and results on SkillBench-Venus-S and SkillBench-Venus-E](assets/skill-venus-overview.png)
 
 ## Overview
 
-An agent's skill needs change as it works. Skill-Venus trains retrievers on the queries that arise at intermediate steps and uses evidence from agent runs to identify skills that help. At evaluation time, an agent can search for and fetch a complete skill package whenever it needs one.
-
-| Benchmark | What it measures | Guide |
-| --- | --- | --- |
-| SkillBench-Venus-S | Retrieval quality on 1,000 queries from agent trajectories | [Retrieval evaluation](evaluation/search/README.md#skillbench-venus-s) |
-| SkillBench-Venus-E | Task completion on 250 executable tasks under `none`, `gold`, and `meta` | [End-to-end evaluation](evaluation/end_to_end/README.md#run-skillbench-venus-e) |
+| Release | Contents |
+| --- | --- |
+| [Skill-Venus Embedding 0.6B](https://huggingface.co/inclusionAI/skill-venus-embedding-0.6b) | Model weights and evaluation results |
+| [Skill-Venus Corpus](https://huggingface.co/datasets/inclusionAI/skill-venus-corpus) | Skill text, complete skill packages, and prebuilt indexes for BM25, Qwen3-Embedding-0.6B, and Skill-Venus Embedding 0.6B in 50k, 100k, 500k, and full collections |
+| [SkillBench-Venus-S](https://huggingface.co/datasets/inclusionAI/skillbench-venus#skillbench-venus-s) | Skill search evaluation on 1,000 queries from agent trajectories, with relevance judgments. [Evaluation guide](evaluation/search/README.md#skillbench-venus-s) |
+| [SkillBench-Venus-E](https://huggingface.co/datasets/inclusionAI/skillbench-venus#skillbench-venus-e) | 250 executable tasks with graders for evaluating task completion under `none`, `gold`, and `meta`. [Evaluation guide](evaluation/end_to_end/README.md#run-skillbench-venus-e) |
+| [Skill-Venus training data](https://huggingface.co/datasets/inclusionAI/skill-venus-training) | A subset of the training data, with agent queries, positive and negative skills, and the corresponding skill text |
+| [Meta Skill](skills/skill-search/README.md) | Lets agents find and download skills from public catalogs or a local Skill-Venus service |
+| [Training code](training/README.md) · [Evaluation code](evaluation/search/README.md) | Retriever training, search evaluation, and [end-to-end agent evaluation](evaluation/end_to_end/README.md) |
 
 ## Main Results
 
@@ -39,20 +46,29 @@ We compare task scores and skill search metrics across retrievers for three agen
 2. **Collect training signals from agent runs.** We extract the queries agents issue and label skills using their relevance to the query, whether the agent applies them, and whether they help the agent make progress.
 3. **Train retrievers.** We mix batches from Skill-Venus and SkillRet. The contrastive loss excludes known positives from the in-batch negatives. [Training guide](training/README.md)
 
-## Model and Data
-
-| Release | Contents |
-| --- | --- |
-| [Skill-Venus Embedding 0.6B](https://huggingface.co/inclusionAI/skill-venus-embedding-0.6b) | Model weights and evaluation results |
-| [Skill-Venus Corpus](https://huggingface.co/datasets/inclusionAI/skill-venus-corpus) | Skill text, complete skill packages, and prebuilt indexes for BM25, Qwen3-Embedding-0.6B, and Skill-Venus Embedding 0.6B in 50k, 100k, 500k, and full collections |
-| [SkillBench-Venus](https://huggingface.co/datasets/inclusionAI/skillbench-venus) | 1,000 queries with relevance judgments for SkillBench-Venus-S and 250 tasks with graders for SkillBench-Venus-E |
-| [Skill-Venus training data](https://huggingface.co/datasets/inclusionAI/skill-venus-training) | Agent queries, positive and negative skill IDs, and the corresponding skill text |
-
 ## Quick Start
 
 ```bash
 git clone https://github.com/inclusionAI/Skill-Venus.git
 cd Skill-Venus
+```
+
+### Layout
+
+```text
+skill-venus/
+├── assets/                  # Paper figures
+├── benchmarks/
+│   ├── prepare_external.py
+│   ├── skillbench-venus-e.tar.gz
+│   └── skillbench-venus-s.tar.gz
+├── docker/                  # Evaluation images
+├── evaluation/
+│   ├── end_to_end/          # Agent runs and grading
+│   └── search/              # Skill search and metrics
+├── skills/
+│   └── skill-search/        # Meta Skill and CLI
+└── training/                # Embedding model training
 ```
 
 ### 1. Evaluate retrieval
@@ -86,7 +102,7 @@ python evaluation/end_to_end/run.py \
   --output runs/venus-gold
 ```
 
-For SkillEval v1, follow the [download and evaluation steps](evaluation/end_to_end/README.md#run-skilleval-v1).
+To evaluate an agent with search enabled, [run `meta` with the Skill-Venus retriever](evaluation/end_to_end/README.md#use-skill-venus-embedding). For SkillEval v1, follow the [download and evaluation steps](evaluation/end_to_end/README.md#run-skilleval-v1).
 
 ### 3. Train a retriever
 
@@ -104,27 +120,17 @@ torchrun --standalone --nproc-per-node=8 training/train.py \
 
 ## Meta Skill
 
-We also provide a standalone Meta Skill for searching public skill catalogs. It supports ClawHub, skills.sh, and Skill Grep. Install the included `skill-search` CLI to find and download skills. [Meta Skill guide](skills/skill-search/README.md)
+Install the Meta Skill in your agent's skills directory and install its `skill-search` CLI. By default, it searches ClawHub. The same CLI supports skills.sh, Skill Grep, and a local Skill-Venus service. [Installation guide](skills/skill-search/README.md)
 
-(End-to-end evaluation uses a separate Meta Skill that searches the Skill-Venus Corpus. See [Evaluate an agent](#2-evaluate-an-agent) above and the [end-to-end guide](evaluation/end_to_end/README.md#run-meta).)
+To use Skill-Venus locally, download a corpus size with its [search indexes and skill packages](evaluation/end_to_end/README.md#download-the-corpus-files). Then [start the local service](evaluation/end_to_end/README.md#use-skill-venus-embedding) with Skill-Venus Embedding and the matching index. Set the backend and service URL in the environment from which you launch your agent.
 
-## Repository Layout
-
-```text
-skill-venus/
-├── assets/                  # Paper figures
-├── benchmarks/
-│   ├── prepare_external.py
-│   ├── skillbench-venus-e.tar.gz
-│   └── skillbench-venus-s.tar.gz
-├── docker/                  # Evaluation images
-├── evaluation/
-│   ├── end_to_end/          # Agent runs and grading
-│   └── search/              # Skill search and metrics
-├── skills/
-│   └── skill-search/        # Meta Skill and CLI
-└── training/                # Embedding model training
+```bash
+export SKILL_SEARCH_BACKEND=skill-venus
+export SKILL_SEARCH_URL=http://127.0.0.1:8770
+skill-search search "inspect Redis instance backups"
 ```
+
+Use `skill-search fetch <skill_id>` with an ID from the results to download the skill and its supporting files.
 
 ## License
 

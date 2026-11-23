@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Search public skill catalogs and download a selected skill for inspection."""
+"""Search public catalogs or a local Skill-Venus corpus and fetch a skill."""
 
 import argparse
 import hashlib
@@ -22,7 +22,9 @@ from pathlib import Path, PurePosixPath
 CLAWHUB = "https://clawhub.ai"
 SKILLS_SH = "https://skills.sh"
 SKILL_GREP = "https://skills.megatechai.com"
+DEFAULT_SKILL_VENUS_URL = "http://127.0.0.1:8770"
 COMPONENT = re.compile(r"[A-Za-z0-9_-][A-Za-z0-9_.-]*")
+CORPUS_SKILL_ID = re.compile(r"[A-Za-z0-9_-]{1,128}")
 MAX_DOWNLOAD_BYTES = 64 * 1024 * 1024
 MAX_PACKAGE_BYTES = 128 * 1024 * 1024
 
@@ -116,6 +118,34 @@ def search_skill_grep(query, top_k):
         }
 
 
+def skill_venus_url():
+    url = (os.environ.get("SKILL_SEARCH_URL") or DEFAULT_SKILL_VENUS_URL).rstrip("/")
+    parsed = urllib.parse.urlsplit(url)
+    if (parsed.scheme not in ("http", "https") or not parsed.hostname
+            or parsed.username is not None or parsed.query or parsed.fragment):
+        raise ValueError("SKILL_SEARCH_URL must be an HTTP(S) service URL.")
+    return url
+
+
+def skill_venus_bundle_url(base_url, skill_id):
+    if not isinstance(skill_id, str) or not CORPUS_SKILL_ID.fullmatch(skill_id):
+        raise ValueError("Invalid Skill-Venus skill ID.")
+    return f"{base_url}/skills/{skill_id}/bundle"
+
+
+def search_skill_venus(query, top_k):
+    base_url = skill_venus_url()
+    payload = json.loads(request(f"{base_url}/search", json_body={"query": query, "top_k": top_k}))
+    for row in payload["results"]:
+        skill_id = row["skill_id"]
+        yield {
+            "skill_id": f"skill-venus:{skill_id}",
+            "name": row["name"],
+            "description": row.get("description") or "",
+            "source": skill_venus_bundle_url(base_url, skill_id),
+        }
+
+
 def github_zip(repo, ref):
     if repo.startswith("https://github.com/"):
         repo = repo[len("https://github.com/"):]
@@ -189,10 +219,16 @@ def download_skill_grep(reference):
     return github_zip(repo, "HEAD"), f"https://github.com/{repo}", skill, None
 
 
+def download_skill_venus(reference):
+    url = skill_venus_bundle_url(skill_venus_url(), reference)
+    return request(url), url, None, None
+
+
 BACKENDS = {
     "clawhub": (search_clawhub, download_clawhub),
     "skills-sh": (search_skills_sh, download_skills_sh),
     "skill-grep": (search_skill_grep, download_skill_grep),
+    "skill-venus": (search_skill_venus, download_skill_venus),
 }
 
 
@@ -207,7 +243,16 @@ def fetch(skill_id):
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
         files = zip_files(archive)
         prefix = PurePosixPath(".")
-        if skill_name is not None:
+        if backend == "skill-venus":
+            prefix = PurePosixPath("skill")
+            entry = files.get(PurePosixPath("manifest.json"))
+            if entry is None or entry.file_size > MAX_DOWNLOAD_BYTES:
+                raise ValueError("Invalid Skill-Venus bundle manifest.")
+            manifest = json.loads(archive.read(entry))
+            if (not isinstance(manifest, dict) or manifest.get("skill_id") != reference
+                    or manifest.get("entrypoint") != "skill/SKILL.md"):
+                raise ValueError("Skill-Venus bundle does not match the requested skill.")
+        elif skill_name is not None:
             prefix = github_skill_directory(files, skill_name, skill_path)
         if prefix / "SKILL.md" not in files:
             raise ValueError("The package is missing SKILL.md.")
@@ -244,7 +289,7 @@ def fetch(skill_id):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--backend", choices=BACKENDS,
-                        help="Catalog for search (default: SKILL_SEARCH_BACKEND or clawhub).")
+                        help="Search backend (default: SKILL_SEARCH_BACKEND or clawhub).")
     commands = parser.add_subparsers(dest="command", required=True)
     search = commands.add_parser("search", help="Find candidate skills.")
     search.add_argument("query")

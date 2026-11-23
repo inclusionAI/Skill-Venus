@@ -126,6 +126,10 @@ skill-venus/
 └── training/                # Embedding 模型训练
 ```
 
+## 开源许可
+
+Skill-Venus 模型、项目自有代码和自有数据内容采用 Apache License 2.0。第三方技能及其他第三方材料继续适用各自的许可协议。 [许可证](LICENSE)
+
 ## 引用
 
 <!-- BibTeX -->

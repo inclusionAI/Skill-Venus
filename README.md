@@ -126,6 +126,10 @@ skill-venus/
 └── training/                # Embedding model training
 ```
 
+## License
+
+The Skill-Venus model, project code, and project-authored dataset content are released under the Apache License 2.0. Third-party skills and other third-party materials remain subject to their respective licenses. [License](LICENSE)
+
 ## Citation
 
 <!-- BibTeX -->

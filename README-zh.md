@@ -19,10 +19,7 @@
 | 发布内容 | 内容与用途 |
 | --- | --- |
 | [Skill-Venus Embedding 0.6B](https://huggingface.co/inclusionAI/skill-venus-embedding-0.6b) | 模型权重及评测结果 |
-| [Skill-Venus Corpus](https://huggingface.co/datasets/inclusionAI/skill-venus-corpus) | 四档技能库（50k、100k、500k 和全量），提供技能文本、完整技能包，以及 BM25、Qwen3-Embedding-0.6B 和 Skill-Venus Embedding 0.6B 的预建索引 |
-| [SkillBench-Venus-S](https://huggingface.co/datasets/inclusionAI/skillbench-venus#skillbench-venus-s) | 用智能体运行记录中的 1,000 条搜索请求及相关性标注评估技能检索效果。 [检索评测指南](evaluation/search/README.md#skillbench-venus-s) |
-| [SkillBench-Venus-E](https://huggingface.co/datasets/inclusionAI/skillbench-venus#skillbench-venus-e) | 250 个可执行任务及评分程序，用于评估智能体在 `none`、`gold`、`meta` 三种设置下的任务完成情况。 [端到端评测指南](evaluation/end_to_end/README.md#run-skillbench-venus-e) |
-| [Skill-Venus 训练数据](https://huggingface.co/datasets/inclusionAI/skill-venus-training) | 部分训练数据，包含智能体查询、正负例技能及对应正文 |
+| [Skill-Venus Data](https://huggingface.co/datasets/inclusionAI/skill-venus-data) | 四档[技能库](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/corpus/README.md)及预建索引、[SkillBench-Venus-S](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/benchmarks/search/README.md)（1,000 条检索查询）、[SkillBench-Venus-E](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/benchmarks/end-to-end/README.md)（250 道端到端任务）和[训练数据](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/training/README.md)（70,000 条查询）。 |
 | [Meta Skill](skills/skill-search/README.md) | 让智能体从公开技能库或本地 Skill-Venus 服务查找并下载技能 |
 | [训练代码](training/README.md) · [评测代码](evaluation/search/README.md) | 检索器训练、检索评测及[端到端评测](evaluation/end_to_end/README.md) |
 
@@ -73,12 +70,20 @@ skill-venus/
 
 ### 1. 评估检索器
 
-按指南安装依赖、解压 SkillBench-Venus-S，下载模型和 50k 技能库，再运行下面的检索和评分命令。 [检索指南](evaluation/search/README.md)
+按[检索指南](evaluation/search/README.md)安装依赖、下载模型，并解压仓库自带的 SkillBench-Venus-S。下面的命令从 [Skill-Venus Data](https://huggingface.co/datasets/inclusionAI/skill-venus-data#download) 下载 50k 档的技能文本。
+
+```bash
+hf download inclusionAI/skill-venus-data corpus/corpus-50k/skills.jsonl \
+  --repo-type dataset \
+  --local-dir downloads/skill-venus-data
+```
+
+接着运行检索和评分。想换一档语料，把下载路径、语料路径和索引目录名里的 `50k` 都改成 `100k`、`500k` 或 `full`。
 
 ```bash
 python evaluation/search/evaluate.py retrieve \
   --model downloads/skill-venus-0.6b \
-  --corpus downloads/corpus/corpus-50k/skills.jsonl \
+  --corpus downloads/skill-venus-data/corpus/corpus-50k/skills.jsonl \
   --index-dir runs/venus-50k-index \
   --output runs/venus-rankings.jsonl
 
@@ -102,7 +107,7 @@ python evaluation/end_to_end/run.py \
   --output runs/venus-gold
 ```
 
-如需评估智能体按需搜索技能的效果，可以[用 Skill-Venus 检索模型跑 `meta`](evaluation/end_to_end/README.md#use-skill-venus-embedding)。评估 SkillEval v1 时，按[下载和评测步骤](evaluation/end_to_end/README.md#run-skilleval-v1)操作。
+跑 `meta` 时，从同一档语料下载[检索索引和完整技能包](evaluation/end_to_end/README.md#download-the-corpus-files)，再[启动 Skill-Venus 搜索服务](evaluation/end_to_end/README.md#use-skill-venus-embedding)。评估 SkillEval v1 时，按[下载和评测步骤](evaluation/end_to_end/README.md#run-skilleval-v1)操作。
 
 ### 3. 训练检索器
 
@@ -112,7 +117,7 @@ python evaluation/end_to_end/run.py \
 torchrun --standalone --nproc-per-node=8 training/train.py \
   --size 0.6b \
   --base-model downloads/base-0.6b \
-  --training-data downloads/training \
+  --training-data downloads/skill-venus-data/training \
   --skillret-queries downloads/skillret/data/queries/train.jsonl \
   --skillret-skills downloads/skillret/data/skills/train.jsonl \
   --output runs/train-0.6b

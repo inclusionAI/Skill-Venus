@@ -44,7 +44,7 @@ model_url=https://model.example.org/v1
 
 ## Run SkillBench-Venus-E
 
-Extract the benchmark once. If you downloaded it from Hugging Face instead, see the example with `--dataset`. [SkillBench-Venus-E download](https://huggingface.co/datasets/inclusionAI/skillbench-venus/blob/main/end-to-end/README.md#quick-start)
+Extract the bundled benchmark once. If you downloaded it from Hugging Face, add `--dataset downloads/skill-venus-data/benchmarks/end-to-end` to the run commands below. [SkillBench-Venus-E download](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/benchmarks/end-to-end/README.md#quick-start)
 
 ```bash
 tar --no-same-owner -xzf benchmarks/skillbench-venus-e.tar.gz -C benchmarks
@@ -69,19 +69,20 @@ Set `--setting none` to run with task inputs only. Omit `--task-id` to run all 2
 
 For local use, start with Python 3.12 and install the Hugging Face CLI with `python -m pip install huggingface_hub`.
 
-Choose `50k`, `100k`, `500k`, or `full`. Download the BM25 index and complete skill packages for that size. The search server uses the BM25 database for skill metadata, including when you select Qwen3 or Skill-Venus Embedding for ranking. [Skill-Venus Corpus](https://huggingface.co/datasets/inclusionAI/skill-venus-corpus)
+Choose `50k`, `100k`, `500k`, or `full`. Download the BM25 index and complete skill packages for that size. The search server uses the BM25 database for skill metadata, including when you select Qwen3 or Skill-Venus Embedding for ranking. [Skill-Venus Corpus](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/corpus/README.md)
 
 ```bash
 size=50k
-corpus_root=downloads/corpus
+data_root=downloads/skill-venus-data
+corpus_root="$data_root/corpus"
 db="$corpus_root/corpus-$size/indexes/bm25/index.sqlite3"
 packages="$corpus_root/skill-files-$size"
 
-hf download inclusionAI/skill-venus-corpus \
+hf download inclusionAI/skill-venus-data \
   --repo-type dataset \
-  --include "corpus-$size/indexes/bm25/*" \
-  --include "skill-files-$size/*" \
-  --local-dir "$corpus_root"
+  --include "corpus/corpus-$size/indexes/bm25/*" \
+  --include "corpus/skill-files-$size/*" \
+  --local-dir "$data_root"
 ```
 
 ### Run meta with BM25
@@ -107,10 +108,10 @@ python -m pip install -r evaluation/end_to_end/requirements-qwen3.txt
 Download the index for your corpus size and the embedding model.
 
 ```bash
-hf download inclusionAI/skill-venus-corpus \
+hf download inclusionAI/skill-venus-data \
   --repo-type dataset \
-  --include "corpus-$size/indexes/qwen3/*" \
-  --local-dir "$corpus_root"
+  --include "corpus/corpus-$size/indexes/qwen3/*" \
+  --local-dir "$data_root"
 
 hf download Qwen/Qwen3-Embedding-0.6B \
   --local-dir downloads/qwen3-embedding
@@ -136,10 +137,10 @@ From the repository root, use the corpus files downloaded above. Install the inf
 ```bash
 python -m pip install -r evaluation/search/requirements.txt huggingface_hub zstandard
 
-hf download inclusionAI/skill-venus-corpus \
+hf download inclusionAI/skill-venus-data \
   --repo-type dataset \
-  --include "corpus-$size/indexes/skill-venus-0.6b/*" \
-  --local-dir "$corpus_root"
+  --include "corpus/corpus-$size/indexes/skill-venus-0.6b/*" \
+  --local-dir "$data_root"
 
 hf download inclusionAI/skill-venus-embedding-0.6b \
   --local-dir downloads/skill-venus-0.6b

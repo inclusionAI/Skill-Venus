@@ -19,10 +19,7 @@ Compared with Qwen3-Embedding-0.6B, Skill-Venus improves Recall@5 on SkillBench-
 | Release | Contents |
 | --- | --- |
 | [Skill-Venus Embedding 0.6B](https://huggingface.co/inclusionAI/skill-venus-embedding-0.6b) | Model weights and evaluation results |
-| [Skill-Venus Corpus](https://huggingface.co/datasets/inclusionAI/skill-venus-corpus) | Skill text, complete skill packages, and prebuilt indexes for BM25, Qwen3-Embedding-0.6B, and Skill-Venus Embedding 0.6B in 50k, 100k, 500k, and full collections |
-| [SkillBench-Venus-S](https://huggingface.co/datasets/inclusionAI/skillbench-venus#skillbench-venus-s) | Skill search evaluation on 1,000 queries from agent trajectories, with relevance judgments. [Evaluation guide](evaluation/search/README.md#skillbench-venus-s) |
-| [SkillBench-Venus-E](https://huggingface.co/datasets/inclusionAI/skillbench-venus#skillbench-venus-e) | 250 executable tasks with graders for evaluating task completion under `none`, `gold`, and `meta`. [Evaluation guide](evaluation/end_to_end/README.md#run-skillbench-venus-e) |
-| [Skill-Venus training data](https://huggingface.co/datasets/inclusionAI/skill-venus-training) | A subset of the training data, with agent queries, positive and negative skills, and the corresponding skill text |
+| [Skill-Venus Data](https://huggingface.co/datasets/inclusionAI/skill-venus-data) | Four [skill corpus](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/corpus/README.md) sizes with prebuilt indexes, [SkillBench-Venus-S](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/benchmarks/search/README.md) (1,000 queries), [SkillBench-Venus-E](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/benchmarks/end-to-end/README.md) (250 tasks), and [training data](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/training/README.md) (70,000 queries). |
 | [Meta Skill](skills/skill-search/README.md) | Lets agents find and download skills from public catalogs or a local Skill-Venus service |
 | [Training code](training/README.md) · [Evaluation code](evaluation/search/README.md) | Retriever training, search evaluation, and [end-to-end agent evaluation](evaluation/end_to_end/README.md) |
 
@@ -73,12 +70,20 @@ skill-venus/
 
 ### 1. Evaluate retrieval
 
-Follow the [retrieval guide](evaluation/search/README.md) to install dependencies, extract SkillBench-Venus-S and download the model and 50k corpus. Then run the search and scorer below.
+Use the [retrieval guide](evaluation/search/README.md) to install dependencies, download the model, and extract the bundled SkillBench-Venus-S. For the corpus, download the 50k skill text from [Skill-Venus Data](https://huggingface.co/datasets/inclusionAI/skill-venus-data#download).
+
+```bash
+hf download inclusionAI/skill-venus-data corpus/corpus-50k/skills.jsonl \
+  --repo-type dataset \
+  --local-dir downloads/skill-venus-data
+```
+
+Use the command below to rank skills and score the rankings. To try a different corpus size, replace `50k` with `100k`, `500k`, or `full` in the download, corpus, and index paths.
 
 ```bash
 python evaluation/search/evaluate.py retrieve \
   --model downloads/skill-venus-0.6b \
-  --corpus downloads/corpus/corpus-50k/skills.jsonl \
+  --corpus downloads/skill-venus-data/corpus/corpus-50k/skills.jsonl \
   --index-dir runs/venus-50k-index \
   --output runs/venus-rankings.jsonl
 
@@ -102,7 +107,7 @@ python evaluation/end_to_end/run.py \
   --output runs/venus-gold
 ```
 
-To evaluate an agent with search enabled, [run `meta` with the Skill-Venus retriever](evaluation/end_to_end/README.md#use-skill-venus-embedding). For SkillEval v1, follow the [download and evaluation steps](evaluation/end_to_end/README.md#run-skilleval-v1).
+For `meta`, download the [search index and complete skill packages](evaluation/end_to_end/README.md#download-the-corpus-files) for the same corpus size, then [start the Skill-Venus search service](evaluation/end_to_end/README.md#use-skill-venus-embedding). For SkillEval v1, follow the [download and evaluation steps](evaluation/end_to_end/README.md#run-skilleval-v1).
 
 ### 3. Train a retriever
 
@@ -112,7 +117,7 @@ Download the Skill-Venus and SkillRet training datasets and the Qwen3-Embedding-
 torchrun --standalone --nproc-per-node=8 training/train.py \
   --size 0.6b \
   --base-model downloads/base-0.6b \
-  --training-data downloads/training \
+  --training-data downloads/skill-venus-data/training \
   --skillret-queries downloads/skillret/data/queries/train.jsonl \
   --skillret-skills downloads/skillret/data/skills/train.jsonl \
   --output runs/train-0.6b

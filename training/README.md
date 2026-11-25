@@ -21,13 +21,13 @@ python -m pip install --no-build-isolation \
 
 ## Download the data and base model
 
-Download the Skill-Venus queries, positive pairs, and skill text. [Skill-Venus training data](https://huggingface.co/datasets/inclusionAI/skill-venus-training)
+Download the Skill-Venus queries, positive pairs, and skill text. [Skill-Venus training data](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/training/README.md)
 
 ```bash
-hf download inclusionAI/skill-venus-training \
-  queries.jsonl positives.jsonl passages.jsonl.gz \
+hf download inclusionAI/skill-venus-data \
+  training/queries.jsonl training/positives.jsonl training/passages.jsonl.gz \
   --repo-type dataset \
-  --local-dir downloads/training
+  --local-dir downloads/skill-venus-data
 ```
 
 Download the SkillRet training queries and their matching skills. The training code reads these files directly. [SkillRet training data](https://huggingface.co/datasets/ThakiCloud/SKILLRET)
@@ -53,7 +53,7 @@ The example uses eight GPUs. Set `--nproc-per-node` to the number of GPUs you us
 torchrun --standalone --nproc-per-node=8 training/train.py \
   --size 0.6b \
   --base-model downloads/base-0.6b \
-  --training-data downloads/training \
+  --training-data downloads/skill-venus-data/training \
   --skillret-queries downloads/skillret/data/queries/train.jsonl \
   --skillret-skills downloads/skillret/data/skills/train.jsonl \
   --output runs/train-0.6b

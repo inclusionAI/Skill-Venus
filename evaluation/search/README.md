@@ -22,15 +22,15 @@ The commands below use a GPU. Add `--device cpu` to `retrieve` to use CPU. Set `
 
 ## SkillBench-Venus-S
 
-Extract the benchmark and download the skill text. Choose `50k`, `100k`, `500k`, or `full`. [Skill-Venus Corpus](https://huggingface.co/datasets/inclusionAI/skill-venus-corpus)
+Extract the benchmark and download the skill text. Choose `50k`, `100k`, `500k`, or `full`. [Skill-Venus Corpus](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/corpus/README.md)
 
 ```bash
 tar -xzf benchmarks/skillbench-venus-s.tar.gz -C benchmarks
 
 size=50k
-hf download inclusionAI/skill-venus-corpus "corpus-$size/skills.jsonl" \
+hf download inclusionAI/skill-venus-data "corpus/corpus-$size/skills.jsonl" \
   --repo-type dataset \
-  --local-dir downloads/corpus
+  --local-dir downloads/skill-venus-data
 ```
 
 Build the index and rank the skills for each query. Use a separate index directory for each model and corpus.
@@ -38,7 +38,7 @@ Build the index and rank the skills for each query. Use a separate index directo
 ```bash
 python evaluation/search/evaluate.py retrieve \
   --model "$model" \
-  --corpus "downloads/corpus/corpus-$size/skills.jsonl" \
+  --corpus "downloads/skill-venus-data/corpus/corpus-$size/skills.jsonl" \
   --index-dir "runs/venus-$size-index" \
   --output runs/venus-rankings.jsonl
 ```
@@ -51,6 +51,8 @@ python evaluation/search/evaluate.py score \
   --output runs/venus-metrics.json
 ```
 
+If you [downloaded SkillBench-Venus-S from Hugging Face](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/benchmarks/README.md#skillbench-venus-s), pass `--queries downloads/skill-venus-data/benchmarks/search/queries.jsonl` to both commands and `--qrels downloads/skill-venus-data/benchmarks/search/qrels.tsv` to `score`.
+
 Report the corpus size with your scores. The main paper results use `size=full`. [Paper results](../../README.md#skill-search-performance)
 
 ### Use the prebuilt 0.6B index
@@ -58,10 +60,10 @@ Report the corpus size with your scores. The main paper results use `size=full`.
 With the released model, you can reuse the corpus embeddings and encode only the queries. Extract the benchmark and set `model` and `size` as shown above.
 
 ```bash
-hf download inclusionAI/skill-venus-corpus \
+hf download inclusionAI/skill-venus-data \
   --repo-type dataset \
-  --include "corpus-$size/indexes/skill-venus-0.6b/*" \
-  --local-dir downloads/corpus
+  --include "corpus/corpus-$size/indexes/skill-venus-0.6b/*" \
+  --local-dir downloads/skill-venus-data
 ```
 
 Use this ranking command in place of the one above. Then score `runs/venus-rankings.jsonl` as shown above. You can also pass `--corpus` to verify the index against a local copy of `skills.jsonl`.
@@ -69,7 +71,7 @@ Use this ranking command in place of the one above. Then score `runs/venus-ranki
 ```bash
 python evaluation/search/evaluate.py retrieve \
   --model "$model" \
-  --prebuilt-index "downloads/corpus/corpus-$size/indexes/skill-venus-0.6b" \
+  --prebuilt-index "downloads/skill-venus-data/corpus/corpus-$size/indexes/skill-venus-0.6b" \
   --output runs/venus-rankings.jsonl
 ```
 

@@ -45,6 +45,8 @@
 
 ## 快速开始
 
+先安装 [Git LFS](https://git-lfs.com/)，克隆仓库时才能下载随附的评测压缩包。
+
 ```bash
 git clone https://github.com/inclusionAI/Skill-Venus.git
 cd Skill-Venus

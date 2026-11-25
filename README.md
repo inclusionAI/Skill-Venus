@@ -45,6 +45,8 @@ We compare task scores and skill search metrics across retrievers for three agen
 
 ## Quick Start
 
+Install [Git LFS](https://git-lfs.com/) before cloning to download the bundled benchmark archives.
+
 ```bash
 git clone https://github.com/inclusionAI/Skill-Venus.git
 cd Skill-Venus

@@ -1,0 +1,67 @@
+#!/bin/sh
+set -eu
+
+table_name=skill_search_egress
+rules_file=/tmp/skill-search-egress.nft
+
+remove_rules() {
+  nft delete table inet "$table_name" 2>/dev/null || true
+}
+
+resolve_ipv4() {
+  target="$1"
+  case "$target" in
+    *[!0-9./-]*)
+      getent ahostsv4 "$target" 2>/dev/null | awk '{print $1}' | sort -u
+      ;;
+    *)
+      printf '%s\n' "$target"
+      ;;
+  esac
+}
+
+apply_rules() {
+  remove_rules
+  {
+    echo "table inet $table_name {"
+    echo "  chain output {"
+    echo "    type filter hook output priority filter; policy drop;"
+    echo '    oifname "lo" accept'
+    for target in "$@"; do
+      resolve_ipv4 "$target" | while IFS= read -r address; do
+        test -n "$address" && echo "    ip daddr $address accept"
+      done
+    done
+    echo "  }"
+    echo "}"
+  } > "$rules_file"
+  nft --file "$rules_file"
+}
+
+command="${1:-}"
+case "$command" in
+  allow-all)
+    remove_rules
+    echo "ok: allow all egress"
+    ;;
+  deny-all)
+    apply_rules
+    echo "ok: deny all egress"
+    ;;
+  allow)
+    shift
+    apply_rules "$@"
+    echo "ok: allowlist applied"
+    ;;
+  show|rules)
+    if nft list table inet "$table_name" 2>/dev/null; then
+      :
+    else
+      echo "mode: allow-all"
+    fi
+    ;;
+  *)
+    echo "usage: network-policy allow-all|deny-all|allow [HOST...]|show|rules" >&2
+    exit 2
+    ;;
+esac

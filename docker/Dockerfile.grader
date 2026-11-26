@@ -1,0 +1,17 @@
+FROM ubuntu:24.04
+
+ARG DEBIAN_FRONTEND=noninteractive
+ARG UBUNTU_MIRROR=http://archive.ubuntu.com/ubuntu
+ARG UBUNTU_SECURITY_MIRROR=http://security.ubuntu.com/ubuntu
+
+RUN --mount=type=secret,id=apt_ca,mode=0444 \
+    set -eu; \
+    sed -i "s|http://archive.ubuntu.com/ubuntu|$UBUNTU_MIRROR|g; s|http://security.ubuntu.com/ubuntu|$UBUNTU_SECURITY_MIRROR|g" /etc/apt/sources.list.d/ubuntu.sources; \
+    if [ -f /run/secrets/apt_ca ]; then set -- -o Acquire::https::CaInfo=/run/secrets/apt_ca; else set --; fi; \
+    apt-get "$@" update; \
+    apt-get "$@" install -y --no-install-recommends gcc git jq libc6-dev make python3 python3-yaml ripgrep; \
+    rm -rf /var/lib/apt/lists/*
+
+ENV LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /tmp
+CMD ["python3"]

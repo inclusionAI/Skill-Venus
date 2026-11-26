@@ -44,7 +44,7 @@ model_url=https://model.example.org/v1
 
 ## Run SkillBench-Venus-E
 
-Extract the bundled benchmark once. If you downloaded it from Hugging Face, add `--dataset downloads/skill-venus-data/benchmarks/end-to-end` to the run commands below. [SkillBench-Venus-E download](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/benchmarks/end-to-end/README.md#quick-start)
+Extract the bundled benchmark once. If you downloaded it from Hugging Face, add `--dataset downloads/skill-venus-data/benchmarks/skillbench-venus-e` to the run commands below. [SkillBench-Venus-E download](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/benchmarks/skillbench-venus-e/README.md#quick-start)
 
 ```bash
 tar --no-same-owner -xzf benchmarks/skillbench-venus-e.tar.gz -C benchmarks

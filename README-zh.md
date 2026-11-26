@@ -19,7 +19,7 @@
 | 发布内容 | 内容与用途 |
 | --- | --- |
 | [Skill-Venus Embedding 0.6B](https://huggingface.co/inclusionAI/skill-venus-embedding-0.6b) | 模型权重及评测结果 |
-| [Skill-Venus Data](https://huggingface.co/datasets/inclusionAI/skill-venus-data) | 四档[技能库](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/corpus/README.md)及预建索引、[SkillBench-Venus-S](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/benchmarks/search/README.md)（1,000 条检索查询）、[SkillBench-Venus-E](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/benchmarks/end-to-end/README.md)（250 道端到端任务）和[训练数据](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/training/README.md)（70,000 条查询）。 |
+| [Skill-Venus Data](https://huggingface.co/datasets/inclusionAI/skill-venus-data) | 四档[技能库](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/corpus/README.md)及预建索引、[SkillBench-Venus-S](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/benchmarks/skillbench-venus-s/README.md)（1,000 条检索查询）、[SkillBench-Venus-E](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/benchmarks/skillbench-venus-e/README.md)（250 道端到端任务）和[训练数据](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/training/README.md)（70,000 条查询）。 |
 | [Meta Skill](skills/skill-search/README.md) | 让智能体从公开技能库或本地 Skill-Venus 服务查找并下载技能 |
 | [训练代码](training/README.md) · [评测代码](evaluation/search/README.md) | 检索器训练、检索评测及[端到端评测](evaluation/end_to_end/README.md) |
 

@@ -74,14 +74,14 @@ Choose `50k`, `100k`, `500k`, or `full`. Download the BM25 index and complete sk
 ```bash
 size=50k
 data_root=downloads/skill-venus-data
-corpus_root="$data_root/corpus"
+corpus_root="$data_root/skill_corpus"
 db="$corpus_root/corpus-$size/indexes/bm25/index.sqlite3"
 packages="$corpus_root/skill-files-$size"
 
 hf download inclusionAI/skill-venus-data \
   --repo-type dataset \
-  --include "corpus/corpus-$size/indexes/bm25/*" \
-  --include "corpus/skill-files-$size/*" \
+  --include "skill_corpus/corpus-$size/indexes/bm25/*" \
+  --include "skill_corpus/skill-files-$size/*" \
   --local-dir "$data_root"
 ```
 
@@ -110,7 +110,7 @@ Download the index for your corpus size and the embedding model.
 ```bash
 hf download inclusionAI/skill-venus-data \
   --repo-type dataset \
-  --include "corpus/corpus-$size/indexes/qwen3/*" \
+  --include "skill_corpus/corpus-$size/indexes/qwen3/*" \
   --local-dir "$data_root"
 
 hf download Qwen/Qwen3-Embedding-0.6B \
@@ -139,7 +139,7 @@ python -m pip install -r evaluation/search/requirements.txt huggingface_hub zsta
 
 hf download inclusionAI/skill-venus-data \
   --repo-type dataset \
-  --include "corpus/corpus-$size/indexes/skill-venus-0.6b/*" \
+  --include "skill_corpus/corpus-$size/indexes/skill-venus-0.6b/*" \
   --local-dir "$data_root"
 
 hf download inclusionAI/skill-venus-embedding-0.6b \

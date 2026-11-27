@@ -28,7 +28,7 @@ Extract the benchmark and download the skill text. Choose `50k`, `100k`, `500k`,
 tar -xzf benchmarks/skillbench-venus-s.tar.gz -C benchmarks
 
 size=50k
-hf download inclusionAI/skill-venus-data "corpus/corpus-$size/skills.jsonl" \
+hf download inclusionAI/skill-venus-data "skill_corpus/corpus-$size/skills.jsonl" \
   --repo-type dataset \
   --local-dir downloads/skill-venus-data
 ```
@@ -38,7 +38,7 @@ Build the index and rank the skills for each query. Use a separate index directo
 ```bash
 python evaluation/search/evaluate.py retrieve \
   --model "$model" \
-  --corpus "downloads/skill-venus-data/corpus/corpus-$size/skills.jsonl" \
+  --corpus "downloads/skill-venus-data/skill_corpus/corpus-$size/skills.jsonl" \
   --index-dir "runs/venus-$size-index" \
   --output runs/venus-rankings.jsonl
 ```
@@ -62,7 +62,7 @@ With the released model, you can reuse the corpus embeddings and encode only the
 ```bash
 hf download inclusionAI/skill-venus-data \
   --repo-type dataset \
-  --include "corpus/corpus-$size/indexes/skill-venus-0.6b/*" \
+  --include "skill_corpus/corpus-$size/indexes/skill-venus-0.6b/*" \
   --local-dir downloads/skill-venus-data
 ```
 
@@ -71,7 +71,7 @@ Use this ranking command in place of the one above. Then score `runs/venus-ranki
 ```bash
 python evaluation/search/evaluate.py retrieve \
   --model "$model" \
-  --prebuilt-index "downloads/skill-venus-data/corpus/corpus-$size/indexes/skill-venus-0.6b" \
+  --prebuilt-index "downloads/skill-venus-data/skill_corpus/corpus-$size/indexes/skill-venus-0.6b" \
   --output runs/venus-rankings.jsonl
 ```
 

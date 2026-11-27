@@ -75,7 +75,7 @@ skill-venus/
 Use the [retrieval guide](evaluation/search/README.md) to install dependencies, download the model, and extract the bundled SkillBench-Venus-S. For the corpus, download the 50k skill text from [Skill-Venus Data](https://huggingface.co/datasets/inclusionAI/skill-venus-data#download).
 
 ```bash
-hf download inclusionAI/skill-venus-data corpus/corpus-50k/skills.jsonl \
+hf download inclusionAI/skill-venus-data skill_corpus/corpus-50k/skills.jsonl \
   --repo-type dataset \
   --local-dir downloads/skill-venus-data
 ```
@@ -85,7 +85,7 @@ Use the command below to rank skills and score the rankings. To try a different 
 ```bash
 python evaluation/search/evaluate.py retrieve \
   --model downloads/skill-venus-0.6b \
-  --corpus downloads/skill-venus-data/corpus/corpus-50k/skills.jsonl \
+  --corpus downloads/skill-venus-data/skill_corpus/corpus-50k/skills.jsonl \
   --index-dir runs/venus-50k-index \
   --output runs/venus-rankings.jsonl
 

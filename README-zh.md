@@ -75,7 +75,7 @@ skill-venus/
 按[检索指南](evaluation/search/README.md)安装依赖、下载模型，并解压仓库自带的 SkillBench-Venus-S。下面的命令从 [Skill-Venus Data](https://huggingface.co/datasets/inclusionAI/skill-venus-data#download) 下载 50k 档的技能文本。
 
 ```bash
-hf download inclusionAI/skill-venus-data corpus/corpus-50k/skills.jsonl \
+hf download inclusionAI/skill-venus-data skill_corpus/corpus-50k/skills.jsonl \
   --repo-type dataset \
   --local-dir downloads/skill-venus-data
 ```
@@ -85,7 +85,7 @@ hf download inclusionAI/skill-venus-data corpus/corpus-50k/skills.jsonl \
 ```bash
 python evaluation/search/evaluate.py retrieve \
   --model downloads/skill-venus-0.6b \
-  --corpus downloads/skill-venus-data/corpus/corpus-50k/skills.jsonl \
+  --corpus downloads/skill-venus-data/skill_corpus/corpus-50k/skills.jsonl \
   --index-dir runs/venus-50k-index \
   --output runs/venus-rankings.jsonl
 

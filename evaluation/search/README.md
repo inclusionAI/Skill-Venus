@@ -22,7 +22,7 @@ The commands below use a GPU. Add `--device cpu` to `retrieve` to use CPU. Set `
 
 ## SkillBench-Venus-S
 
-Extract the benchmark and download the skill text. Choose `50k`, `100k`, `500k`, or `full`. [Skill-Venus Corpus](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/corpus/README.md)
+Extract the benchmark and download the skill text. Choose `50k`, `100k`, `500k`, or `full`. [Skill-Venus Corpus](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/skill_corpus/README.md)
 
 ```bash
 tar -xzf benchmarks/skillbench-venus-s.tar.gz -C benchmarks

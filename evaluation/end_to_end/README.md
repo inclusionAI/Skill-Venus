@@ -69,7 +69,7 @@ Set `--setting none` to run with task inputs only. Omit `--task-id` to run all 2
 
 For local use, start with Python 3.12 and install the Hugging Face CLI with `python -m pip install huggingface_hub`.
 
-Choose `50k`, `100k`, `500k`, or `full`. Download the BM25 index and complete skill packages for that size. The search server uses the BM25 database for skill metadata, including when you select Qwen3 or Skill-Venus Embedding for ranking. [Skill-Venus Corpus](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/corpus/README.md)
+Choose `50k`, `100k`, `500k`, or `full`. Download the BM25 index and complete skill packages for that size. The search server uses the BM25 database for skill metadata, including when you select Qwen3 or Skill-Venus Embedding for ranking. [Skill-Venus Corpus](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/skill_corpus/README.md)
 
 ```bash
 size=50k

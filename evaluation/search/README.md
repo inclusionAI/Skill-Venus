@@ -51,7 +51,7 @@ python evaluation/search/evaluate.py score \
   --output runs/venus-metrics.json
 ```
 
-If you [downloaded SkillBench-Venus-S from Hugging Face](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/benchmarks/README.md#skillbench-venus-s), pass `--queries downloads/skill-venus-data/benchmarks/skillbench-venus-s/queries.jsonl` to both commands and `--qrels downloads/skill-venus-data/benchmarks/skillbench-venus-s/qrels.tsv` to `score`.
+After downloading and extracting [SkillBench-Venus-S from Hugging Face](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/benchmarks/README.md#skillbench-venus-s), pass `--queries downloads/skill-venus-data/benchmarks/skillbench-venus-s/queries.jsonl` to both commands and `--qrels downloads/skill-venus-data/benchmarks/skillbench-venus-s/qrels.tsv` to `score`.
 
 Report the corpus size with your scores. The main paper results use `size=full`. [Paper results](../../README.md#skill-search-performance)
 

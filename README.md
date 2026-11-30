@@ -7,7 +7,7 @@
     <img src="https://img.shields.io/badge/GitHub-Repository-181717?logo=github&logoColor=white" alt="GitHub repository">
   </a>
   <a href="https://huggingface.co/inclusionAI/skill-venus-embedding-0.6b">
-    <img src="https://img.shields.io/badge/%F0%9F%A4%97%20HF-Model-FFD21E" alt="Skill-Venus Embedding 0.6B on Hugging Face">
+    <img src="https://img.shields.io/badge/%F0%9F%A4%97%20HF-Model-FFD21E" alt="Skill-Venus-Embedding-0.6B on Hugging Face">
   </a>
   <a href="https://huggingface.co/datasets/inclusionAI/skill-venus-data">
     <img src="https://img.shields.io/badge/%F0%9F%A4%97%20HF-Data-FFD21E" alt="Skill-Venus Data on Hugging Face">
@@ -49,7 +49,7 @@ Compared with Qwen3-Embedding-0.6B, Skill-Venus improves Recall@5 on SkillBench-
 
 | Release | Contents |
 | --- | --- |
-| [Skill-Venus Embedding 0.6B](https://huggingface.co/inclusionAI/skill-venus-embedding-0.6b) | Model weights and evaluation results |
+| [Skill-Venus-Embedding-0.6B](https://huggingface.co/inclusionAI/skill-venus-embedding-0.6b) | Model weights and evaluation results |
 | [Skill-Venus Data](https://huggingface.co/datasets/inclusionAI/skill-venus-data) | Four [skill corpus](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/skill_corpus/README.md) sizes with prebuilt indexes, [SkillBench-Venus-S](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/benchmarks/README.md#skillbench-venus-s) (1,000 queries), [SkillBench-Venus-E](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/benchmarks/README.md#skillbench-venus-e) (250 tasks), and [training data](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/training/README.md) (70,000 queries). |
 | [Meta Skill](skills/skill-search/README.md) | Lets agents find and download skills from public catalogs or a local Skill-Venus service |
 | [Training code](training/README.md) · [Evaluation code](evaluation/search/README.md) | Retriever training, search evaluation, and [end-to-end agent evaluation](evaluation/end_to_end/README.md) |
@@ -160,7 +160,7 @@ torchrun --standalone --nproc-per-node=8 training/train.py \
 
 Install the Meta Skill in your agent's skills directory and install its `skill-search` CLI. By default, it searches ClawHub. The same CLI supports skills.sh, Skill Grep, and a local Skill-Venus service. [Installation guide](skills/skill-search/README.md)
 
-To use Skill-Venus locally, download a corpus size with its [search indexes and skill packages](evaluation/end_to_end/README.md#download-the-corpus-files). Then [start the local service](evaluation/end_to_end/README.md#use-skill-venus-embedding-06b) with Skill-Venus Embedding 0.6B and the matching index. Set the backend and service URL in the environment from which you launch your agent.
+To use Skill-Venus locally, download a corpus size with its [search indexes and skill packages](evaluation/end_to_end/README.md#download-the-corpus-files). Then [start the local service](evaluation/end_to_end/README.md#use-skill-venus-embedding-06b) with Skill-Venus-Embedding-0.6B and the matching index. Set the backend and service URL in the environment from which you launch your agent.
 
 ```bash
 export SKILL_SEARCH_BACKEND=skill-venus

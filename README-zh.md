@@ -7,7 +7,7 @@
     <img src="https://img.shields.io/badge/GitHub-Repository-181717?logo=github&logoColor=white" alt="GitHub repository">
   </a>
   <a href="https://huggingface.co/inclusionAI/skill-venus-embedding-0.6b">
-    <img src="https://img.shields.io/badge/%F0%9F%A4%97%20HF-Model-FFD21E" alt="Skill-Venus Embedding 0.6B on Hugging Face">
+    <img src="https://img.shields.io/badge/%F0%9F%A4%97%20HF-Model-FFD21E" alt="Skill-Venus-Embedding-0.6B on Hugging Face">
   </a>
   <a href="https://huggingface.co/datasets/inclusionAI/skill-venus-data">
     <img src="https://img.shields.io/badge/%F0%9F%A4%97%20HF-Data-FFD21E" alt="Skill-Venus Data on Hugging Face">
@@ -49,7 +49,7 @@
 
 | 发布内容 | 内容与用途 |
 | --- | --- |
-| [Skill-Venus Embedding 0.6B](https://huggingface.co/inclusionAI/skill-venus-embedding-0.6b) | 模型权重及评测结果 |
+| [Skill-Venus-Embedding-0.6B](https://huggingface.co/inclusionAI/skill-venus-embedding-0.6b) | 模型权重及评测结果 |
 | [Skill-Venus Data](https://huggingface.co/datasets/inclusionAI/skill-venus-data) | 四档[技能库](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/skill_corpus/README.md)及预建索引、[SkillBench-Venus-S](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/benchmarks/README.md#skillbench-venus-s)（1,000 条检索查询）、[SkillBench-Venus-E](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/benchmarks/README.md#skillbench-venus-e)（250 道端到端任务）和[训练数据](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/training/README.md)（70,000 条查询）。 |
 | [Meta Skill](skills/skill-search/README.md) | 让智能体从公开技能库或本地 Skill-Venus 服务查找并下载技能 |
 | [训练代码](training/README.md) · [评测代码](evaluation/search/README.md) | 检索器训练、检索评测及[端到端评测](evaluation/end_to_end/README.md) |
@@ -160,7 +160,7 @@ torchrun --standalone --nproc-per-node=8 training/train.py \
 
 把 Meta Skill 装到智能体的技能目录，再安装随附的 `skill-search` 命令。默认搜索 ClawHub，也可以切换到 skills.sh、Skill Grep 或本地 Skill-Venus 服务。 [安装说明](skills/skill-search/README.md)
 
-本地使用时，先下载所选档位的 [Skill-Venus Corpus 索引和技能包](evaluation/end_to_end/README.md#download-the-corpus-files)，再用 Skill-Venus Embedding 0.6B 和同档索引[启动本地搜索服务](evaluation/end_to_end/README.md#use-skill-venus-embedding-06b)。在启动智能体的环境里设置后端和服务地址即可。
+本地使用时，先下载所选档位的 [Skill-Venus Corpus 索引和技能包](evaluation/end_to_end/README.md#download-the-corpus-files)，再用 Skill-Venus-Embedding-0.6B 和同档索引[启动本地搜索服务](evaluation/end_to_end/README.md#use-skill-venus-embedding-06b)。在启动智能体的环境里设置后端和服务地址即可。
 
 ```bash
 export SKILL_SEARCH_BACKEND=skill-venus

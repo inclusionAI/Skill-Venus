@@ -145,4 +145,11 @@ The Skill-Venus model, project code, and project-authored dataset content are re
 
 ## Citation
 
-<!-- BibTeX -->
+```bibtex
+@article{venus2026skillvenus,
+  title={Skill-Venus: Towards Agent-Oriented Skill Search},
+  author={Venus Team and Dai, Sunhao and Qu, Changle and Tang, Minghao and Wu, Xiaofeng and Chen, Jingwen and Ni, Shiyu and Tong, Qiao and Wang, Guoqing and Zhang, Changshuo and Bi, Keping and Meng, Changhua and Wang, Weiqiang},
+  journal={arXiv preprint},
+  year={2026}
+}
+```

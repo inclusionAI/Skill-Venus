@@ -1,10 +1,41 @@
-# Skill-Venus
+<div align="center">
 
-**面向智能体的技能搜索**
+<h1>Skill-Venus: Towards Agent-Oriented Skill Search</h1>
 
-[English](README.md)
+<p>
+  <a href="https://github.com/inclusionAI/Skill-Venus">
+    <img src="https://img.shields.io/badge/GitHub-Repository-181717?logo=github&logoColor=white" alt="GitHub repository">
+  </a>
+  <a href="https://huggingface.co/inclusionAI/skill-venus-embedding-0.6b">
+    <img src="https://img.shields.io/badge/%F0%9F%A4%97%20HF-Skill--Venus%20Embedding%200.6B-FFD21E" alt="Skill-Venus Embedding 0.6B on Hugging Face">
+  </a>
+  <a href="https://huggingface.co/datasets/inclusionAI/skill-venus-data">
+    <img src="https://img.shields.io/badge/%F0%9F%A4%97%20HF-Skill--Venus%20Data-FFD21E" alt="Skill-Venus Data on Hugging Face">
+  </a>
+  <a href="https://huggingface.co/collections/inclusionAI/skill-venus">
+    <img src="https://img.shields.io/badge/%F0%9F%A4%97%20HF-Collection-FFD21E" alt="Hugging Face Collection">
+  </a>
+  <a href="https://modelscope.cn/collections/inclusionAI/Skill-Venus">
+    <img src="https://img.shields.io/badge/ModelScope-Collection-624AFF" alt="ModelScope Collection">
+  </a>
+  <a href="https://arxiv.org/abs/2604.19859">
+    <img src="https://img.shields.io/badge/arXiv-2604.19859-b31b1b?logo=arxiv&logoColor=white" alt="arXiv (DR-Venus placeholder)">
+  </a>
+</p>
 
-[项目概览](#项目概览) · [主要结果](#主要结果) · [数据与训练流程](#数据与训练流程) · [快速开始](#快速开始) · [Meta Skill](#meta-skill) · [引用](#引用)
+<p>
+  <a href="README.md">English</a> &nbsp;|&nbsp;
+  <a href="#项目概览">项目概览</a> &nbsp;|&nbsp;
+  <a href="#主要结果">主要结果</a> &nbsp;|&nbsp;
+  <a href="#数据与训练流程">数据与训练流程</a> &nbsp;|&nbsp;
+  <a href="#快速开始">快速开始</a> &nbsp;|&nbsp;
+  <a href="#meta-skill">Meta Skill</a> &nbsp;|&nbsp;
+  <a href="#引用">引用</a>
+</p>
+
+</div>
+
+---
 
 技能把可复用的操作说明、脚本和示例交给智能体。**技能搜索也应该服务于智能体执行任务时的需要。** 用户通常只给出任务目标。智能体跑到具体步骤，看到工具返回的结果、遇到陌生的文件格式或发现某一步失败，才知道下一步需要什么技能。
 

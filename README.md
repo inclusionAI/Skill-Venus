@@ -1,10 +1,41 @@
-# Skill-Venus
+<div align="center">
 
-**Towards Agent-Oriented Skill Search**
+<h1>Skill-Venus: Towards Agent-Oriented Skill Search</h1>
 
-[简体中文](README-zh.md)
+<p>
+  <a href="https://github.com/inclusionAI/Skill-Venus">
+    <img src="https://img.shields.io/badge/GitHub-Repository-181717?logo=github&logoColor=white" alt="GitHub repository">
+  </a>
+  <a href="https://huggingface.co/inclusionAI/skill-venus-embedding-0.6b">
+    <img src="https://img.shields.io/badge/%F0%9F%A4%97%20HF-Skill--Venus%20Embedding%200.6B-FFD21E" alt="Skill-Venus Embedding 0.6B on Hugging Face">
+  </a>
+  <a href="https://huggingface.co/datasets/inclusionAI/skill-venus-data">
+    <img src="https://img.shields.io/badge/%F0%9F%A4%97%20HF-Skill--Venus%20Data-FFD21E" alt="Skill-Venus Data on Hugging Face">
+  </a>
+  <a href="https://huggingface.co/collections/inclusionAI/skill-venus">
+    <img src="https://img.shields.io/badge/%F0%9F%A4%97%20HF-Collection-FFD21E" alt="Hugging Face Collection">
+  </a>
+  <a href="https://modelscope.cn/collections/inclusionAI/Skill-Venus">
+    <img src="https://img.shields.io/badge/ModelScope-Collection-624AFF" alt="ModelScope Collection">
+  </a>
+  <a href="https://arxiv.org/abs/2604.19859">
+    <img src="https://img.shields.io/badge/arXiv-2604.19859-b31b1b?logo=arxiv&logoColor=white" alt="arXiv (DR-Venus placeholder)">
+  </a>
+</p>
 
-[Overview](#overview) · [Main Results](#main-results) · [Data Pipeline](#data-pipeline) · [Quick Start](#quick-start) · [Meta Skill](#meta-skill) · [Citation](#citation)
+<p>
+  <a href="README-zh.md">简体中文</a> &nbsp;|&nbsp;
+  <a href="#overview">Overview</a> &nbsp;|&nbsp;
+  <a href="#main-results">Main Results</a> &nbsp;|&nbsp;
+  <a href="#data-pipeline">Data Pipeline</a> &nbsp;|&nbsp;
+  <a href="#quick-start">Quick Start</a> &nbsp;|&nbsp;
+  <a href="#meta-skill">Meta Skill</a> &nbsp;|&nbsp;
+  <a href="#citation">Citation</a>
+</p>
+
+</div>
+
+---
 
 Skills give agents reusable instructions, scripts, and examples. Skill search should meet the agent's needs as the task unfolds. The initial request rarely spells out every capability an agent will need. A tool response, an unexpected file format, or a failed step can reveal what the agent needs to learn next.
 

@@ -7,10 +7,10 @@
     <img src="https://img.shields.io/badge/GitHub-Repository-181717?logo=github&logoColor=white" alt="GitHub repository">
   </a>
   <a href="https://huggingface.co/inclusionAI/skill-venus-embedding-0.6b">
-    <img src="https://img.shields.io/badge/%F0%9F%A4%97%20HF-Skill--Venus%20Embedding%200.6B-FFD21E" alt="Skill-Venus Embedding 0.6B on Hugging Face">
+    <img src="https://img.shields.io/badge/%F0%9F%A4%97%20HF-Model-FFD21E" alt="Skill-Venus Embedding 0.6B on Hugging Face">
   </a>
   <a href="https://huggingface.co/datasets/inclusionAI/skill-venus-data">
-    <img src="https://img.shields.io/badge/%F0%9F%A4%97%20HF-Skill--Venus%20Data-FFD21E" alt="Skill-Venus Data on Hugging Face">
+    <img src="https://img.shields.io/badge/%F0%9F%A4%97%20HF-Data-FFD21E" alt="Skill-Venus Data on Hugging Face">
   </a>
   <a href="https://huggingface.co/collections/inclusionAI/skill-venus">
     <img src="https://img.shields.io/badge/%F0%9F%A4%97%20HF-Collection-FFD21E" alt="Hugging Face Collection">

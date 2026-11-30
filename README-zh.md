@@ -18,18 +18,16 @@
   <a href="https://modelscope.cn/collections/inclusionAI/Skill-Venus">
     <img src="https://img.shields.io/badge/ModelScope-Collection-624AFF" alt="ModelScope Collection">
   </a>
-  <a href="https://arxiv.org/abs/2604.19859">
-    <img src="https://img.shields.io/badge/arXiv-2604.19859-b31b1b?logo=arxiv&logoColor=white" alt="arXiv (DR-Venus placeholder)">
-  </a>
+  <img src="https://img.shields.io/badge/arXiv-TBD-b31b1b?logo=arxiv&logoColor=white" alt="arXiv: TBD">
 </p>
 
 <p>
   <a href="README.md">English</a> &nbsp;|&nbsp;
   <a href="#项目概览">项目概览</a> &nbsp;|&nbsp;
+  <a href="#meta-skill">Meta Skill</a> &nbsp;|&nbsp;
   <a href="#主要结果">主要结果</a> &nbsp;|&nbsp;
   <a href="#数据与训练流程">数据与训练流程</a> &nbsp;|&nbsp;
   <a href="#快速开始">快速开始</a> &nbsp;|&nbsp;
-  <a href="#meta-skill">Meta Skill</a> &nbsp;|&nbsp;
   <a href="#引用">引用</a>
 </p>
 
@@ -53,6 +51,20 @@
 | [Skill-Venus Data](https://huggingface.co/datasets/inclusionAI/skill-venus-data) | 四档[技能库](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/skill_corpus/README.md)及预建索引、[SkillBench-Venus-S](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/benchmarks/README.md#skillbench-venus-s)（1,000 条检索查询）、[SkillBench-Venus-E](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/benchmarks/README.md#skillbench-venus-e)（250 道端到端任务）和[训练数据](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/training/README.md)（70,000 条查询）。 |
 | [Meta Skill](skills/skill-search/README.md) | 让智能体从公开技能库或本地 Skill-Venus 服务查找并下载技能 |
 | [训练代码](training/README.md) · [评测代码](evaluation/search/README.md) | 检索器训练、检索评测及[端到端评测](evaluation/end_to_end/README.md) |
+
+## Meta Skill
+
+把 Meta Skill 装到智能体的技能目录，再安装随附的 `skill-search` 命令。默认搜索 ClawHub，也可以切换到 skills.sh、Skill Grep 或本地 Skill-Venus 服务。 [安装说明](skills/skill-search/README.md)
+
+本地使用时，先下载所选档位的 [Skill-Venus Corpus 索引和技能包](evaluation/end_to_end/README.md#download-the-corpus-files)，再用 Skill-Venus-Embedding-0.6B 和同档索引[启动本地搜索服务](evaluation/end_to_end/README.md#use-skill-venus-embedding-06b)。在启动智能体的环境里设置后端和服务地址即可。
+
+```bash
+export SKILL_SEARCH_BACKEND=skill-venus
+export SKILL_SEARCH_URL=http://127.0.0.1:8770
+skill-search search "inspect Redis instance backups"
+```
+
+把搜索结果里的技能 ID 传给 `skill-search fetch`，就能获取技能正文和附件。
 
 ## 主要结果
 
@@ -155,20 +167,6 @@ torchrun --standalone --nproc-per-node=8 training/train.py \
   --skillret-skills downloads/skillret/data/skills/train.jsonl \
   --output runs/train-0.6b
 ```
-
-## Meta Skill
-
-把 Meta Skill 装到智能体的技能目录，再安装随附的 `skill-search` 命令。默认搜索 ClawHub，也可以切换到 skills.sh、Skill Grep 或本地 Skill-Venus 服务。 [安装说明](skills/skill-search/README.md)
-
-本地使用时，先下载所选档位的 [Skill-Venus Corpus 索引和技能包](evaluation/end_to_end/README.md#download-the-corpus-files)，再用 Skill-Venus-Embedding-0.6B 和同档索引[启动本地搜索服务](evaluation/end_to_end/README.md#use-skill-venus-embedding-06b)。在启动智能体的环境里设置后端和服务地址即可。
-
-```bash
-export SKILL_SEARCH_BACKEND=skill-venus
-export SKILL_SEARCH_URL=http://127.0.0.1:8770
-skill-search search "inspect Redis instance backups"
-```
-
-把搜索结果里的技能 ID 传给 `skill-search fetch`，就能获取技能正文和附件。
 
 ## 开源许可
 

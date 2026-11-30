@@ -69,7 +69,7 @@ Set `--setting none` to run with task inputs only. Omit `--task-id` to run all 2
 
 For local use, start with Python 3.12 and install the Hugging Face CLI with `python -m pip install huggingface_hub`.
 
-Choose `50k`, `100k`, `500k`, or `full`. Download the BM25 index and complete skill packages for that size. The search server uses the BM25 database for skill metadata, including when you select Qwen3 or Skill-Venus Embedding for ranking. [Skill-Venus Corpus](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/skill_corpus/README.md)
+Choose `50k`, `100k`, `500k`, or `full`. Download the BM25 index and complete skill packages for that size. The search server uses the BM25 database for skill metadata, including when you select Qwen3 or Skill-Venus Embedding 0.6B for ranking. [Skill-Venus Corpus](https://huggingface.co/datasets/inclusionAI/skill-venus-data/blob/main/skill_corpus/README.md)
 
 ```bash
 size=50k
@@ -130,7 +130,7 @@ python evaluation/end_to_end/serve_corpus.py serve \
   --port 8769
 ```
 
-### Use Skill-Venus Embedding
+### Use Skill-Venus Embedding 0.6B
 
 From the repository root, use the corpus files downloaded above. Install the inference dependencies and download the model and its prebuilt index for the same corpus size. You can run this service without Harbor.
 
@@ -161,7 +161,7 @@ python evaluation/end_to_end/serve_corpus.py serve \
 
 ### Connect a local agent
 
-Follow the [corpus download steps](#download-the-corpus-files) and [start the Skill-Venus server](#use-skill-venus-embedding). In another shell, [install the Meta Skill and its CLI](../../skills/skill-search/README.md#install). Point the CLI to the local service.
+Follow the [corpus download steps](#download-the-corpus-files) and [start the Skill-Venus server](#use-skill-venus-embedding-06b). In another shell, [install the Meta Skill and its CLI](../../skills/skill-search/README.md#install). Point the CLI to the local service.
 
 ```bash
 export SKILL_SEARCH_BACKEND=skill-venus
@@ -177,7 +177,7 @@ Pass `--ranker module:function` to `serve_corpus.py`. Your `rank(query, top_k)` 
 
 ### Run the agent
 
-Leave the search server running. In a second shell, activate the same environment and set `model` and `model_url` again. Set `search_url` to an address reachable from Docker. The examples above use port 8768 for BM25, 8769 for Qwen3, and 8770 for Skill-Venus Embedding. To use Skill-Venus Embedding from Harbor, restart the server with `--host 0.0.0.0` and set `search_url` to the Docker-reachable host address on port 8770.
+Leave the search server running. In a second shell, activate the same environment and set `model` and `model_url` again. Set `search_url` to an address reachable from Docker. The examples above use port 8768 for BM25, 8769 for Qwen3, and 8770 for Skill-Venus Embedding 0.6B. To use Skill-Venus Embedding 0.6B from Harbor, restart the server with `--host 0.0.0.0` and set `search_url` to the Docker-reachable host address on port 8770.
 
 ```bash
 source .venv/bin/activate

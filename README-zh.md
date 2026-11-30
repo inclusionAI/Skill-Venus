@@ -109,7 +109,7 @@ python evaluation/end_to_end/run.py \
   --output runs/venus-gold
 ```
 
-跑 `meta` 时，从同一档语料下载[检索索引和完整技能包](evaluation/end_to_end/README.md#download-the-corpus-files)，再[启动 Skill-Venus 搜索服务](evaluation/end_to_end/README.md#use-skill-venus-embedding)。评估 SkillEval v1 时，按[下载和评测步骤](evaluation/end_to_end/README.md#run-skilleval-v1)操作。
+跑 `meta` 时，从同一档语料下载[检索索引和完整技能包](evaluation/end_to_end/README.md#download-the-corpus-files)，再[启动 Skill-Venus 搜索服务](evaluation/end_to_end/README.md#use-skill-venus-embedding-06b)。评估 SkillEval v1 时，按[下载和评测步骤](evaluation/end_to_end/README.md#run-skilleval-v1)操作。
 
 ### 3. 训练检索器
 
@@ -129,7 +129,7 @@ torchrun --standalone --nproc-per-node=8 training/train.py \
 
 把 Meta Skill 装到智能体的技能目录，再安装随附的 `skill-search` 命令。默认搜索 ClawHub，也可以切换到 skills.sh、Skill Grep 或本地 Skill-Venus 服务。 [安装说明](skills/skill-search/README.md)
 
-本地使用时，先下载所选档位的 [Skill-Venus Corpus 索引和技能包](evaluation/end_to_end/README.md#download-the-corpus-files)，再用 Skill-Venus Embedding 和同档索引[启动本地搜索服务](evaluation/end_to_end/README.md#use-skill-venus-embedding)。在启动智能体的环境里设置后端和服务地址即可。
+本地使用时，先下载所选档位的 [Skill-Venus Corpus 索引和技能包](evaluation/end_to_end/README.md#download-the-corpus-files)，再用 Skill-Venus Embedding 0.6B 和同档索引[启动本地搜索服务](evaluation/end_to_end/README.md#use-skill-venus-embedding-06b)。在启动智能体的环境里设置后端和服务地址即可。
 
 ```bash
 export SKILL_SEARCH_BACKEND=skill-venus

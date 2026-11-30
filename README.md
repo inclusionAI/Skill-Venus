@@ -109,7 +109,7 @@ python evaluation/end_to_end/run.py \
   --output runs/venus-gold
 ```
 
-For `meta`, download the [search index and complete skill packages](evaluation/end_to_end/README.md#download-the-corpus-files) for the same corpus size, then [start the Skill-Venus search service](evaluation/end_to_end/README.md#use-skill-venus-embedding). For SkillEval v1, follow the [download and evaluation steps](evaluation/end_to_end/README.md#run-skilleval-v1).
+For `meta`, download the [search index and complete skill packages](evaluation/end_to_end/README.md#download-the-corpus-files) for the same corpus size, then [start the Skill-Venus search service](evaluation/end_to_end/README.md#use-skill-venus-embedding-06b). For SkillEval v1, follow the [download and evaluation steps](evaluation/end_to_end/README.md#run-skilleval-v1).
 
 ### 3. Train a retriever
 
@@ -129,7 +129,7 @@ torchrun --standalone --nproc-per-node=8 training/train.py \
 
 Install the Meta Skill in your agent's skills directory and install its `skill-search` CLI. By default, it searches ClawHub. The same CLI supports skills.sh, Skill Grep, and a local Skill-Venus service. [Installation guide](skills/skill-search/README.md)
 
-To use Skill-Venus locally, download a corpus size with its [search indexes and skill packages](evaluation/end_to_end/README.md#download-the-corpus-files). Then [start the local service](evaluation/end_to_end/README.md#use-skill-venus-embedding) with Skill-Venus Embedding and the matching index. Set the backend and service URL in the environment from which you launch your agent.
+To use Skill-Venus locally, download a corpus size with its [search indexes and skill packages](evaluation/end_to_end/README.md#download-the-corpus-files). Then [start the local service](evaluation/end_to_end/README.md#use-skill-venus-embedding-06b) with Skill-Venus Embedding 0.6B and the matching index. Set the backend and service URL in the environment from which you launch your agent.
 
 ```bash
 export SKILL_SEARCH_BACKEND=skill-venus

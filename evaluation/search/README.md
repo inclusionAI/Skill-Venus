@@ -10,7 +10,7 @@ Run from the repository root. Install the evaluator and the Hugging Face CLI.
 python -m pip install -r evaluation/search/requirements.txt huggingface_hub
 ```
 
-Download the Skill-Venus Embedding model.
+Download the Skill-Venus Embedding 0.6B model.
 
 ```bash
 model=downloads/skill-venus-0.6b

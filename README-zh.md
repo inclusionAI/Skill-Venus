@@ -4,7 +4,10 @@
 
 <p>
   <a href="https://github.com/inclusionAI/Skill-Venus">
-    <img src="https://img.shields.io/badge/GitHub-Repository-181717?logo=github&logoColor=white" alt="GitHub repository">
+    <img src="https://img.shields.io/badge/GitHub-Code-181717?logo=github&logoColor=white" alt="GitHub code">
+  </a>
+  <a href="https://huggingface.co/papers/2611.38132">
+    <img src="https://img.shields.io/badge/%F0%9F%A4%97%20HF-Paper-FFD21E" alt="Skill-Venus paper on Hugging Face">
   </a>
   <a href="https://huggingface.co/inclusionAI/skill-venus-embedding-0.6b">
     <img src="https://img.shields.io/badge/%F0%9F%A4%97%20HF-Model-FFD21E" alt="Skill-Venus-Embedding-0.6B on Hugging Face">
@@ -18,7 +21,9 @@
   <a href="https://modelscope.cn/collections/inclusionAI/Skill-Venus">
     <img src="https://img.shields.io/badge/ModelScope-Collection-624AFF" alt="ModelScope Collection">
   </a>
-  <img src="https://img.shields.io/badge/arXiv-TBD-b31b1b?logo=arxiv&logoColor=white" alt="arXiv: TBD">
+  <a href="https://arxiv.org/pdf/2611.38132">
+    <img src="https://img.shields.io/badge/arXiv-2611.38132-b31b1b?logo=arxiv&amp;logoColor=white" alt="arXiv: 2611.38132">
+  </a>
 </p>
 
 <p>
@@ -178,7 +183,7 @@ Skill-Venus 模型、项目自有代码和自有数据内容采用 Apache Licens
 @article{venus2026skillvenus,
   title={Skill-Venus: Towards Agent-Oriented Skill Search},
   author={Venus Team and Dai, Sunhao and Qu, Changle and Tang, Minghao and Wu, Xiaofeng and Chen, Jingwen and Ni, Shiyu and Tong, Qiao and Wang, Guoqing and Zhang, Changshuo and Bi, Keping and Meng, Changhua and Wang, Weiqiang},
-  journal={arXiv preprint},
+  journal={arXiv preprint arXiv:2611.38132},
   year={2026}
 }
 ```

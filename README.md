@@ -4,7 +4,10 @@
 
 <p>
   <a href="https://github.com/inclusionAI/Skill-Venus">
-    <img src="https://img.shields.io/badge/GitHub-Repository-181717?logo=github&logoColor=white" alt="GitHub repository">
+    <img src="https://img.shields.io/badge/GitHub-Code-181717?logo=github&logoColor=white" alt="GitHub code">
+  </a>
+  <a href="https://huggingface.co/papers/2611.38132">
+    <img src="https://img.shields.io/badge/%F0%9F%A4%97%20HF-Paper-FFD21E" alt="Skill-Venus paper on Hugging Face">
   </a>
   <a href="https://huggingface.co/inclusionAI/skill-venus-embedding-0.6b">
     <img src="https://img.shields.io/badge/%F0%9F%A4%97%20HF-Model-FFD21E" alt="Skill-Venus-Embedding-0.6B on Hugging Face">
